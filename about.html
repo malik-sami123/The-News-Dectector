@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - The News Detector</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" rel="stylesheet">
+<link rel="stylesheet" href="about (2).css">
+    <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome for Icon -->
+<script src="https://kit.fontawesome.com/your-kit-id.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <!-- Nav bar here -->
+
+<header class="bg-black border-b border-gray-800">
+  <!-- Top bar -->
+  <div class="flex justify-between items-center text-gray-400 text-sm px-6 py-2">
+    <div>September 30, 2025</div>
+    <div class="flex space-x-4">
+      <a href="#" class="hover:text-white">Advertisement</a>
+      <a href="#" class="hover:text-white">About</a>
+      <a href="#" class="hover:text-white">Contact</a>
+      <a href="#" class="hover:text-white">Facebook</a>
+      <a href="#" class="hover:text-white">X</a>
+    </div>
+  </div>
+  <!-- Main nav -->
+  <div class="flex justify-between items-center px-6 py-4">
+    <!-- Logo -->
+    <div class="flex items-center space-x-2">
+      <div class="w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center font-bold text-xl">ND</div>
+      <span class="text-white text-2xl font-bold">THE NEWS DETECTOR</span>
+    </div>
+    <!-- Links -->
+    <nav class="hidden md:flex space-x-6 text-white font-medium">
+      <a href="index2.html" class="nav-link">Home</a>
+      <a href="verify.html" class="nav-link">Verify</a>
+      <a href="weather (1).html" class="nav-link">Weather</a>
+      <a href="" class="nav-link">Technology</a>
+      <a href="about.html" class="nav-link">About us</a>
+      <a href="contact (1).html" class="nav-link">Contact</a>
+
+    </nav>
+  </div>
+</header>
+
+
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="container">
+                <h1 class="hero-title">About The News Detector</h1>
+                <p class="hero-subtitle">Advanced AI-powered fact-checking with real-time accuracy analysis and
+                    misinformation detection</p>
+                <button class="btn btn-primary-custom btn-lg" data-bs-toggle="modal" data-bs-target="#missionModal">
+                    <i class="fas fa-rocket me-2"></i>Our Mission
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Slider -->
+   <!-- Hero Slider -->
+<section class="py-5">
+  <div class="container">
+    <div class="swiper hero-slider">
+      <div class="swiper-wrapper">
+
+        <!-- Slide 1 -->
+        <div class="swiper-slide"
+          style="background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('1234.jpeg'); background-size: cover; background-position: center;">
+          <a href="https://yourwebsite.com/article1" target="_blank" class="d-block h-100 w-100 text-decoration-none text-white">
+            <div class="slide-content text-center">
+              <h3 class="slide-title">AI-Powered Analysis</h3>
+              <p>Our advanced machine learning algorithms analyze news articles in real-time, checking sources,
+                cross-referencing facts, and providing accuracy scores.</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="swiper-slide"
+          style="background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('12345.jpeg'); background-size: cover; background-position: center;">
+          <a href="https://yourwebsite.com/article2" target="_blank" class="d-block h-100 w-100 text-decoration-none text-white">
+            <div class="slide-content text-center">
+              <h3 class="slide-title">Real-Time Verification</h3>
+              <p>Get instant results with our lightning-fast verification system that processes thousands of data points
+                to determine news authenticity.</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="swiper-slide"
+          style="background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('1234567.jpeg'); background-size: cover; background-position: center;">
+          <a href="https://yourwebsite.com/article3" target="_blank" class="d-block h-100 w-100 text-decoration-none text-white">
+            <div class="slide-content text-center">
+              <h3 class="slide-title">Accuracy Guarantee</h3>
+              <p>With a 98% accuracy rate, our system has successfully identified over 50,000 fake news articles and
+                helped millions make informed decisions.</p>
+            </div>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Pagination & Navigation -->
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Live Dashboard Section -->
+    <section id="dashboard" class="dashboard-section">
+        <div class="container">
+            <h2 class="section-title">Live Misinformation Dashboard</h2>
+
+            <!-- Real-time Counters -->
+            <div class="row mb-5">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="dashboard-card">
+                        <div class="live-counter" id="articlesProcessed">0</div>
+                        <div class="counter-label">Articles Processed Today</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="dashboard-card">
+                        <div class="live-counter" id="fakeDetected">0</div>
+                        <div class="counter-label">Fake News Detected</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="dashboard-card">
+                        <div class="live-counter" id="countriesMonitored">0</div>
+                        <div class="counter-label">Countries Monitored</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="dashboard-card">
+                        <div class="live-counter" id="usersProtected">0</div>
+                        <div class="counter-label">Users Protected</div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="row">
+                <!-- Trending Topics -->
+                <div class="col-lg-12">
+                    <div class="dashboard-card">
+                        <h5 style="color: var(--primary-red); margin-bottom: 20px;">
+                            <i class="fas fa-fire me-2"></i>Trending Analysis
+                        </h5>
+                        <div id="trendingTopics">
+                            <!-- Dynamic content will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Threat Levels -->
+            <div class="row mt-4">
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="dashboard-card text-center">
+                        <i class="fas fa-arrow-down"
+                            style="color: #28a745; font-size: 1.5rem; margin-bottom: 10px;"></i>
+                        <h6 style="color: var(--light-gray);">Pakistan</h6>
+                        <span class="threat-level threat-low">LOW THREAT</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="dashboard-card text-center">
+                        <i class="fas fa-arrow-right"
+                            style="color: #ffc107; font-size: 1.5rem; margin-bottom: 10px;"></i>
+                        <h6 style="color: var(--light-gray);">UAE</h6>
+                        <span class="threat-level threat-medium">MEDIUM THREAT</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="dashboard-card text-center">
+                        <i class="fas fa-arrow-right"
+                            style="color: #ffc107; font-size: 1.5rem; margin-bottom: 10px;"></i>
+                        <h6 style="color: var(--light-gray);">Saudi Arabia</h6>
+                        <span class="threat-level threat-medium">MEDIUM THREAT</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="dashboard-card text-center">
+                        <i class="fas fa-arrow-up" style="color: #dc3545; font-size: 1.5rem; margin-bottom: 10px;"></i>
+                        <h6 style="color: var(--light-gray);">India</h6>
+                        <span class="threat-level threat-high">HIGH THREAT</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories Section -->
+    <section class="success-stories">
+        <div class="container">
+            <h2 class="section-title">Success Stories</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="story-card">
+                        <div class="story-badge">FAKE DETECTED</div>
+                        <h4 style="color: var(--primary-red); margin-bottom: 15px; margin-top: 40px;">Cryptocurrency
+                            Investment Scam</h4>
+                        <p style="margin-bottom: 20px; line-height: 1.6; flex-grow: 1;">Our AI detected a sophisticated
+                            fake news campaign promoting a fraudulent cryptocurrency investment scheme. The system
+                            identified fabricated celebrity endorsements, manipulated financial data, and suspicious
+                            website patterns designed to steal investor funds within minutes of the scam going viral.
+                        </p>
+                        <div class="impact-stats">
+                            <div class="impact-item">
+                                <div class="impact-number">4.1M</div>
+                                <div class="impact-label">Users Protected</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-number">90 sec</div>
+                                <div class="impact-label">Detection Time</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-number">99.1%</div>
+                                <div class="impact-label">Accuracy</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-primary-custom"
+                            onclick="showSuccessStory('Cryptocurrency Investment Scam', 'Our system identified a coordinated fake news campaign promoting a fraudulent cryptocurrency scheme using fabricated celebrity endorsements. By analyzing website authenticity, cross-referencing financial databases, and detecting manipulated images, we exposed the scam within 90 seconds and protected over 4.1 million potential victims from financial fraud.')">View
+                            Details</button>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="story-card">
+                        <div class="story-badge">FAKE DETECTED</div>
+                        <h4 style="color: var(--primary-red); margin-bottom: 15px;">Election Fraud Claims</h4>
+                        <p style="margin-bottom: 20px; flex-grow: 1;">Identified and flagged coordinated disinformation
+                            campaign spreading false election fraud claims across multiple platforms simultaneously.</p>
+                        <div class="impact-stats">
+                            <div class="impact-item">
+                                <div class="impact-number">5.7M</div>
+                                <div class="impact-label">Shares Prevented</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-number">45 sec</div>
+                                <div class="impact-label">Detection Time</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-number">99.2%</div>
+                                <div class="impact-label">Accuracy</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-primary-custom"
+                            onclick="showSuccessStory('Election Fraud Claims', 'Our system detected a coordinated disinformation network spreading false claims about election fraud. Using pattern recognition and source verification, we identified the campaign within 45 seconds and prevented over 5.7 million potential shares across platforms.')">View
+                            Details</button>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="story-card">
+                        <div class="story-badge">FAKE DETECTED</div>
+                        <h4 style="color: var(--primary-red); margin-bottom: 15px;">Celebrity Death Hoax</h4>
+                        <p style="margin-bottom: 20px; flex-grow: 1;">Rapidly debunked false celebrity death rumors that
+                            were spreading virally across social media platforms, protecting fans from emotional
+                            distress.</p>
+                        <div class="impact-stats">
+                            <div class="impact-item">
+                                <div class="impact-number">1.8M</div>
+                                <div class="impact-label">Users Informed</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-number">30 sec</div>
+                                <div class="impact-label">Detection Time</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-number">97.9%</div>
+                                <div class="impact-label">Accuracy</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-primary-custom"
+                            onclick="showSuccessStory('Celebrity Death Hoax', 'A false report about a popular celebrity death began trending rapidly. Our AI immediately cross-referenced official sources, social media accounts, and news databases, confirming the story was fabricated within 30 seconds and alerting 1.8 million users.')">View
+                            Details</button>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="story-card">
+                        <div class="story-badge">FAKE DETECTED</div>
+                        <h4 style="color: var(--primary-red); margin-bottom: 15px;">Climate Change Denial</h4>
+                        <p style="margin-bottom: 20px; flex-grow: 1;">Exposed fabricated climate data and misleading
+                            scientific claims, helping maintain public trust in legitimate climate science research.</p>
+                        <div class="impact-stats">
+                            <div class="impact-item">
+                                <div class="impact-number">3.2M</div>
+                                <div class="impact-label">Views Prevented</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-number">1.5 min</div>
+                                <div class="impact-label">Detection Time</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-number">98.4%</div>
+                                <div class="impact-label">Accuracy</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-primary-custom"
+                            onclick="showSuccessStory('Climate Change Denial', 'Our system identified manipulated climate data being shared as legitimate research. By cross-referencing with peer-reviewed scientific databases and analyzing data authenticity, we exposed the fabrication within 1.5 minutes, preventing 3.2 million views.')">View
+                            Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <h2 class="section-title">How We Detect Fake News</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="custom-card text-center">
+                        <i class="fas fa-robot card-icon"></i>
+                        <h3 class="card-title">AI-Powered Analysis</h3>
+                        <p>Our advanced machine learning algorithms analyze linguistic patterns, source credibility, and
+                            cross-reference multiple databases to detect misinformation with 98% accuracy.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="custom-card text-center">
+                        <i class="fas fa-network-wired card-icon"></i>
+                        <h3 class="card-title">Real-Time Processing</h3>
+                        <p>Get instant results with our lightning-fast verification system that processes thousands of
+                            data points in seconds, providing immediate accuracy scores and detailed analysis.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="custom-card text-center">
+                        <i class="fas fa-database card-icon"></i>
+                        <h3 class="card-title">Comprehensive Database</h3>
+                        <p>Access to millions of verified sources, fact-checking databases, and historical news archives
+                            ensures thorough verification and accurate percentage-based reliability scores.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="50000">0</span>
+                        <div class="stat-label">Articles Analyzed</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="1200">0</span>
+                        <div class="stat-label">Fake News Detected</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="98">0</span>
+                        <div class="stat-label">Accuracy Rate %</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="250000">0</span>
+                        <div class="stat-label">Users Protected</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Meet Our Expert Team</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h4 class="team-name">Muntaha Nazeer</h4>
+                        <p class="team-role">Lead AI Researcher</p>
+                        <p>PhD in Machine Learning with expertise in natural language processing and misinformation
+                            detection algorithms. Leads our AI development team.</p>
+                        <button class="btn btn-sm btn-primary-custom"
+                            onclick="showTeamMember('Muntaha Nazeer', 'Lead AI Researcher', 'Muntaha is our brilliant AI researcher with a PhD in Machine Learning. She specializes in developing sophisticated algorithms for detecting misinformation patterns and leads our technical innovation team.')">Learn
+                            More</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-edit"></i>
+                        </div>
+                        <h4 class="team-name">Rahat Fatima</h4>
+                        <p class="team-role">Editor-in-Chief</p>
+                        <p>Award-winning journalist with 12+ years in investigative reporting and fact-checking.
+                            Oversees editorial standards and verification processes.</p>
+                        <button class="btn btn-sm btn-primary-custom"
+                            onclick="showTeamMember('Rahat Fatima', 'Editor-in-Chief', 'Rahat brings over 12 years of investigative journalism experience to our team. She has won multiple awards for her fact-checking work and ensures our editorial standards remain at the highest level.')">Learn
+                            More</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-cog"></i>
+                        </div>
+                        <h4 class="team-name">Laiba Kamran</h4>
+                        <p class="team-role">Data Science Director</p>
+                        <p>Expert in big data analytics and statistical modeling. Develops accuracy measurement systems
+                            and performance optimization algorithms.</p>
+                        <button class="btn btn-sm btn-primary-custom"
+                            onclick="showTeamMember('Laiba Kamran', 'Data Science Director', 'Laiba is our data science expert who develops the statistical models that power our accuracy measurements. Her innovative approaches to big data analytics help us achieve our industry-leading 98% accuracy rate.')">Learn
+                            More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject</label>
+                                <select class="form-control" id="subject" required>
+                                    <option value="">Select a topic</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="partnership">Partnership</option>
+                                    <option value="report">Report Fake News</option>
+                                    <option value="feedback">Feedback</option>
+                                    <option value="api">API Access</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="5" required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary-custom btn-lg">
+                                    <i class="fas fa-paper-plane me-2"></i>Send Message
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Modal -->
+    <div class="modal fade" id="missionModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-bullseye me-2"></i>Our Mission & Vision</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 style="color: #ff004c; margin-bottom: 15px;">Mission Statement</h6>
+                    <p>To combat misinformation through advanced AI technology, providing real-time accuracy analysis
+                        and empowering users with percentage-based reliability scores for every news article they
+                        encounter.</p>
+
+                    <h6 style="color: #e04199; margin-bottom: 15px; margin-top: 25px;">Our Vision</h6>
+                    <p>A world where misinformation cannot thrive, where every individual has instant access to
+                        verified, accurate news with transparent reliability metrics powered by cutting-edge artificial
+                        intelligence.</p>
+
+                    <h6 style="color: #ff004c; margin-bottom: 15px; margin-top: 25px;">Core Values</h6>
+                    <ul style="color: #dbdad7;">
+                        <li><strong>Accuracy:</strong> 98% precision in fake news detection</li>
+                        <li><strong>Transparency:</strong> Clear percentage-based reliability scores</li>
+                        <li><strong>Innovation:</strong> Cutting-edge AI and machine learning</li>
+                        <li><strong>Speed:</strong> Real-time analysis and instant results</li>
+                        <li><strong>Accessibility:</strong> Free tools for everyone to verify news</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary-custom" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Member Modal -->
+    <div class="modal fade" id="teamModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="teamModalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="teamModalRole" style="color: #e04199; font-weight: 600; margin-bottom: 15px;"></p>
+                    <p id="teamModalDescription"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary-custom" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Story Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="successModalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="successModalDescription"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary-custom" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Success Modal -->
+    <div class="modal fade" id="contactSuccessModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-check-circle me-2"></i>Message Sent!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Thank you for reaching out to The News Detector! We've received your message and will get back to
+                        you within 24 hours.</p>
+                    <p>Our team is committed to providing you with the most accurate and helpful response possible.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary-custom" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'986699df1096c976',t:'MTc1OTA5Nzc0My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+
+    <script src="about (2).js"></script>
+    
+    <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>World</h3>
+        <ul>
+          <li><a href="#">U.N.</a></li>
+          <li><a href="#">Conflicts</a></li>
+          <li><a href="#">Terrorism</a></li>
+          <li><a href="#">Disasters</a></li>
+          <li><a href="#">Global Economy</a></li>
+          <li><a href="#">Environment</a></li>
+          <li><a href="#">Religion</a></li>
+          <li><a href="#">Scandals</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>International</h3>
+        <ul>
+          <li><a href="#">Executive</a></li>
+          <li><a href="#">Senate</a></li>
+          <li><a href="#">House</a></li>
+          <li><a href="#">Judiciary</a></li>
+          <li><a href="#">Foreign Policy</a></li>
+          <li><a href="#">Polls</a></li>
+          <li><a href="#">Elections</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Entertainment</h3>
+        <ul>
+          <li><a href="#">Celebrity News</a></li>
+          <li><a href="#">Movies</a></li>
+          <li><a href="#">TV News</a></li>
+          <li><a href="#">Music News</a></li>
+          <li><a href="#">Style News</a></li>
+          <li><a href="#">Entertainment Video</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Business</h3>
+        <ul>
+          <li><a href="#">Markets</a></li>
+          <li><a href="#">Politics</a></li>
+          <li><a href="#">Technology</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Business Leaders</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Health</h3>
+        <ul>
+          <li><a href="#">Healthy Living</a></li>
+          <li><a href="#">Medical Research</a></li>
+          <li><a href="#">Mental Health</a></li>
+          <li><a href="#">Cancer</a></li>
+          <li><a href="#">Heart Health</a></li>
+          <li><a href="#">Children’s Health</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>About</h3>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Fox Around the World</a></li>
+          <li><a href="#">Advertise With Us</a></li>
+          <li><a href="#">Ad Choices</a></li>
+          <li><a href="#">Media Relations</a></li>
+          <li><a href="#">Compliance</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-logo">
+        <!-- <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/P_icon.svg" alt="Logo" width="25"> -->
+        <span>THE NEWS DETECTOR</span>
+      </div>
+      <div class="social-icons">
+        <a href="#">F</a>
+        <a href="#">X</a>
+        <a href="#">in</a>
+        <a href="#">▶</a>
+        <a href="#">P</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latest News</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome for Icon -->
+<script src="https://kit.fontawesome.com/your-kit-id.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+    }
+    .news-card:hover img {
+      transform: scale(1.05);
+    }
+    /* News Titles: stay white but underline on hover */
+    .news-title {
+      color: #fff;
+      text-decoration: none;
+    }
+    .news-title:hover {
+      color: #fff;
+      border-bottom: 2px solid white;
+    }
+    /* Navbar hover underline */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background: white;
+      transition: 0.3s;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<header class="bg-black border-b border-gray-800">
+  <!-- Top bar -->
+  <div class="flex justify-between items-center text-gray-400 text-sm px-6 py-2">
+    <div>September 30, 2025</div>
+    <div class="flex space-x-4">
+      <a href="#" class="hover:text-white">Advertisement</a>
+      <a href="#" class="hover:text-white">About</a>
+      <a href="#" class="hover:text-white">Contact</a>
+      <a href="#" class="hover:text-white">Facebook</a>
+      <a href="#" class="hover:text-white">X</a>
+    </div>
+  </div>
+  <!-- Main nav -->
+  <div class="flex justify-between items-center px-6 py-4">
+    <!-- Logo -->
+    <div class="flex items-center space-x-2">
+      <div class="w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center font-bold text-xl">ND</div>
+      <span class="text-white text-2xl font-bold">THE NEWS DETECTOR</span>
+    </div>
+    <!-- Links -->
+    <nav class="hidden md:flex space-x-6 text-white font-medium">
+      <a href="index2.html" class="nav-link">Home</a>
+      <a href="verify.html" class="nav-link">Verify</a>
+      <a href="weather (1).html" class="nav-link">Weather</a>
+      <a href="" class="nav-link">Technology</a>
+      <a href="about.html" class="nav-link">About us</a>
+      <a href="contact (1).html" class="nav-link">Contact</a>
+
+    </nav>
+  </div>
+</header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+<section class="hero-section">
+  <div class="hero-content">
+    <h1 class="hero-title">THE NEWS DETECTOR</h1>
+    <p class="hero-subtitle">Detect • Verify • Trustworthy News</p>
+  </div>
+</section>
+
+    
+<section class="bg-black text-white py-12" >
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-8">
+    
+    <div id="feature-news" class="relative h-96 rounded-xl overflow-hidden shadow-lg">
+     
+    </div>
+
+   
+    <div id="news-list" class="space-y-6">
+ 
+    </div>
+
+  </div>
+</section>
+
+<!-- = GRID SECTION = -->
+<div class="max-w-7xl mx-auto p-6">
+  <h2 class="text-4xl font-extrabold mb-8 text-center text-white tracking-wide"></h2>
+
+ 
+  <div id="news-container" class="grid md:grid-cols-2 gap-8">
+    
+  </div>
+</div>
+
+<body class="bg-black text-white">
+
+  <!-- Categories Counter Section -->
+  <section class="max-w-7xl mx-auto px-5 py-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-5">
+    <div class="bg-[#6B1D34] text-center py-10 rounded-lg">
+      <p class="text-2xl font-bold">1+</p>
+      <p class="text-sm">Accessories</p>
+    </div>
+    <div class="bg-[#6B1D34] text-center py-10 rounded-lg">
+      <p class="text-2xl font-bold">7+</p>
+      <p class="text-sm">Business</p>
+    </div>
+    <div class="bg-[#6B1D34] text-center py-10 rounded-lg">
+      <p class="text-2xl font-bold">1+</p>
+      <p class="text-sm">Computer</p>
+    </div>
+    <div class="bg-[#6B1D34] text-center py-10 rounded-lg">
+      <p class="text-2xl font-bold">1+</p>
+      <p class="text-sm">Contests</p>
+    </div>
+    <div class="bg-[#6B1D34] text-center py-10 rounded-lg">
+      <p class="text-2xl font-bold">1+</p>
+      <p class="text-sm">Electronics</p>
+    </div>
+  </section>
+
+  <!-- Featured Post + Social Section -->
+  <section class="max-w-7xl mx-auto px-5 py-10 grid md:grid-cols-3 gap-8 items-start">
+    
+    <!-- Blog Card Left -->
+    <div class="md:col-span-2 space-y-4">
+      <img src="glowing-game-controller-stockcake.jpg" alt="featured" class="w-full h-64 object-cover rounded-lg">
+      <h2 class="text-2xl font-bold hover:text-blue-400 cursor-pointer">
+        Will The Democrats Be Able To Reverse The Online Gambling Ban
+      </h2>
+      <p class="text-gray-300 text-base">
+        These eight shots crystallize the hard work moms put into keeping their kids alive, happy, and healthy.
+        They might give you the inspiration...
+      </p>
+    </div>
+
+    <!-- Social Media Counters Right -->
+    <div class="grid grid-cols-2 gap-4">
+      <div class="bg-blue-600 text-center p-5 rounded-lg">
+        <p class="text-2xl font-bold">10</p>
+        <p class="text-sm">Likes</p>
+      </div>
+      <div class="bg-purple-600 text-center p-5 rounded-lg">
+        <p class="text-2xl font-bold">1</p>
+        <p class="text-sm">Followers</p>
+      </div>
+      <div class="bg-red-600 text-center p-5 rounded-lg">
+        <p class="text-2xl font-bold">3</p>
+        <p class="text-sm">Subscribers</p>
+      </div>
+      <div class="bg-blue-500 text-center p-5 rounded-lg">
+        <p class="text-2xl font-bold">8</p>
+        <p class="text-sm">Followers</p>
+      </div>
+      <div class="bg-sky-500 text-center p-5 rounded-lg">
+        <p class="text-2xl font-bold">2</p>
+        <p class="text-sm">Followers</p>
+      </div>
+      <div class="bg-red-500 text-center p-5 rounded-lg">
+        <p class="text-2xl font-bold">9</p>
+        <p class="text-sm">Followers</p>
+      </div>
+      <div class="bg-blue-700 text-center p-5 rounded-lg">
+        <p class="text-2xl font-bold">1</p>
+        <p class="text-sm">Followers</p>
+      </div>
+      <div class="bg-orange-500 text-center p-5 rounded-lg">
+        <p class="text-2xl font-bold">4</p>
+        <p class="text-sm">Followers</p>
+      </div>
+    </div>
+
+  </section>
+<script>
+const API_KEY = "8bb0356babdb41a78cf6ab81489635e6"; 
+
+const HERO_API = `https://newsapi.org/v2/top-headlines?country=us&pageSize=5&page=${Math.floor(Math.random()*5)+1}&apiKey=${API_KEY}`;
+const categoryColors = {
+  "TRAVEL": "bg-purple-600",
+  "COOKING": "bg-sky-500",
+  "LIFESTYLE": "bg-green-600",
+  "TECH": "bg-pink-600",
+  "WORLD": "bg-blue-600",
+  "FOOD": "bg-orange-500",
+  "SPORTS": "bg-sky-600",
+  "NEWS": "bg-gray-700"
+};
+
+async function loadHeroNews() {
+  try {
+    const res = await fetch(HERO_API);
+    const data = await res.json();
+    const articles = data.articles || [];
+
+    if (articles.length === 0) return;
+
+   
+    const feature = articles[0];
+    const featureImg = feature.urlToImage || "https://via.placeholder.com/600x400";
+    const featureTitle = feature.title || "No title";
+    const featureUrl = feature.url;
+    document.getElementById('feature-news').innerHTML = `
+      <a href="${featureUrl}" target="_blank" class="block h-full relative">
+        <img src="${featureImg}" class="absolute inset-0 w-full h-full object-cover opacity-70 hover:opacity-90 transition">
+        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">
+          <span class="inline-block px-3 py-1 text-xs font-semibold bg-purple-600 rounded uppercase mb-2">FEATURED</span>
+          <h2 class="text-2xl font-bold leading-snug">${featureTitle}</h2>
+        </div>
+      </a>
+    `;
+
+
+    const list = document.getElementById('news-list');
+    list.innerHTML = "";
+    articles.slice(1).forEach(article => {
+      let category = "NEWS";
+      const t = article.title?.toLowerCase() || "";
+      if (t.includes("travel")) category = "TRAVEL";
+      else if (t.includes("cook") || t.includes("food")) category = "COOKING";
+      else if (t.includes("life")) category = "LIFESTYLE";
+      else if (t.includes("tech")) category = "TECH";
+
+      const color = categoryColors[category] || categoryColors["NEWS"];
+      const img = article.urlToImage || "https://via.placeholder.com/100x100";
+      const title = article.title || "Untitled";
+      const author = article.author || "Unknown";
+      const url = article.url;
+      const views = Math.floor(Math.random() * 1500 + 100);
+
+      const item = document.createElement('div');
+      item.className = "flex gap-4";
+      item.innerHTML = `
+        <img src="${img}" class="w-28 h-20 object-cover rounded-md flex-shrink-0">
+        <div class="flex-1">
+          <span class="inline-block px-2 py-1 text-xs font-semibold rounded ${color} text-white mb-1 uppercase">${category}</span>
+          <a href="${url}" target="_blank" class="block text-lg font-semibold news-title leading-snug">${title}</a>
+          <p class="text-xs text-gray-400 mt-1">By ${author} • ${views} Views</p>
+        </div>
+      `;
+      list.appendChild(item);
+    });
+
+  } catch (err) {
+    console.error(err);
+  }
+}
+loadHeroNews();
+
+
+// const GRID_API = `https://newsapi.org/v2/top-headlines?country=us&pageSize=6&page=${Math.floor(Math.random()*5)+1}&apiKey=${API_KEY}`;
+
+// async function fetchGridNews() {
+//   try {
+//     const res = await fetch(GRID_API);
+//     const data = await res.json();
+
+//     const container = document.getElementById('news-container');
+//     container.innerHTML = "";
+
+//     if (!data.articles || data.articles.length === 0) {
+//       container.innerHTML = "<p class='text-gray-400'>No news found.</p>";
+//       return;
+//     }
+
+//     data.articles.slice(0, 6).forEach(article => {
+//       let category = "NEWS";
+//       const t = article.title?.toLowerCase() || "";
+//       if (t.includes("world")) category = "WORLD";
+//       else if (t.includes("life") || t.includes("travel")) category = "LIFESTYLE";
+//       else if (t.includes("food") || t.includes("grill")) category = "FOOD";
+//       else if (t.includes("sport") || t.includes("match")) category = "SPORTS";
+
+//       const color = categoryColors[category] || categoryColors["NEWS"];
+//       const img = article.urlToImage || "https://via.placeholder.com/500x300";
+//       const title = article.title || "Untitled";
+//       const author = article.author || "Unknown";
+//       const url = article.url;
+
+//       const card = document.createElement('div');
+//       card.className = "news-card flex gap-5 bg-gray-900 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300";
+//       card.innerHTML = `
+//         <div class="w-40 flex-shrink-0 overflow-hidden">
+//           <img src="${img}" alt="${title}" class="w-full h-full object-cover transition-transform duration-300">
+//         </div>
+//         <div class="flex-1 p-4">
+//           <span class="inline-block px-2 py-1 text-xs font-semibold rounded ${color} text-white mb-2 uppercase tracking-wide">${category}</span>
+//           <a href="${url}" target="_blank" class="block text-xl font-semibold news-title leading-snug">${title}</a>
+//           <p class="text-sm text-gray-400 mt-2">By ${author}</p>
+//         </div>
+//       `;
+//       container.appendChild(card);
+//     });
+
+//   } catch (err) {
+//     console.error(err);
+//     document.getElementById('news-container').innerHTML =
+//       "<p class='text-red-400'>Failed to load news.</p>";
+//   }
+// }
+// fetchGridNews();
+</script>
+
+
+
+
+<section class="latest-news-wrapper">
+  <div class="latest-news-grid" id="latest-news-container">
+  </div>
+</section>
+
+
+
+
+
+
+<script>
+  const apiKey = "1c3c0cbb6e5a4229ab53e58908c0d0f8"; 
+  const apiUrl = `https://newsapi.org/v2/top-headlines?country=us&pageSize=15&apiKey=${apiKey}`;
+
+  async function loadLatestNews() {
+    try {
+      const res = await fetch(apiUrl);
+      const data = await res.json();
+      const container = document.getElementById("latest-news-container");
+
+      container.innerHTML = "";
+
+      const validArticles = data.articles.filter(
+        article => article.title && article.urlToImage && article.url
+      ).slice(0, 6);
+
+      validArticles.forEach(article => {
+        const card = document.createElement("div");
+        card.classList.add("latest-news-card");
+
+        card.innerHTML = `
+          <img src="${article.urlToImage}" alt="news image">
+          <div class="latest-news-content">
+            <h3><a href="${article.url}" target="_blank">${article.title}</a></h3>
+            <p>${article.source.name || ''}</p>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    } catch (error) {
+      console.error("Error loading news:", error);
+    }
+  }
+
+  loadLatestNews();
+</script>
+
+
+
+
+<!-- DAILY STORIES -->
+
+
+
+
+
+   <!-- ============== COLLABORATION SECTION ============== -->
+<section class="collab-hero">
+  <div class="overlay"></div>
+  <div class="collab-content">
+    <h2>Strong Collaboration</h2>
+    <p>Together we build authentic journalism with <strong>THE NEWS DETECTOR</strong>.</p>
+  </div>
+</section>
+
+
+
+<!-- ============== 3 SMALL NEWS CARDS SECTION ============== -->
+<section class="small-news">
+  <div class="news-card">
+    <img src="collaboration.webp" alt="News Image">
+    <div class="news-info">
+      <h3>World Travel Holdings Will Be Honored Alongside Other Recipients</h3>
+      <span>By axilthemes</span>
+    </div>
+  </div>
+
+  <div class="news-card">
+    <img src="about-image-05.jpg" alt="News Image">
+    <div class="news-info">
+      <h3>Trip To Iqaluit In Nunavut A Canadian Arctic City</h3>
+      <span>By axilthemes</span>
+    </div>
+  </div>
+
+  <div class="news-card">
+    <img src="istockphoto-2209220932-640x640.jpg" alt="News Image">
+    <div class="news-info">
+      <h3>Will The Democrats Be Able To Reverse The Online Gambling</h3>
+      <span>By axilthemes</span>
+    </div>
+  </div>
+</section>
+
+    <!-- ================== SUBSCRIBE + IMAGE SECTION ================== -->
+<section class="subscribe-section">
+  <div class="container">
+
+    <!-- Left Side Subscribe Box -->
+    <div class="newsletter-box">
+      <div class="newsletter-icon">
+        <i class="fas fa-paper-plane"></i>
+      </div>
+      <h3>Subscribe To Our Weekly Newsletter</h3>
+      <p>No spam, notifications only about new products, updates.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Enter Email Address" required />
+        <button type="submit">Subscribe</button>
+      </form>
+      <div class="mc4wp-response"></div>
+    </div>
+
+    <!-- Right Side Image -->
+    <div class="subscribe-image">
+      <img src="about-image-05.jpg" alt="Subscribe Image">
+    </div>
+
+  </div>
+</section>
+
+  <div class="section">
+    <div class="section-header">
+      <h2> DAILY STORIES</h2>
+    </div>
+
+    <div class="card-container">
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=1" alt="">
+        <div class="card-content">
+          <h3>Deep Fryer Pieces Of Wisdom</h3>
+          <p>By axilthemes</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=2" alt="">
+        <div class="card-content">
+          <h3>Smarter Food Choices 101 Tips For Busy Women</h3>
+          <p>By axilthemes</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=3" alt="">
+        <div class="card-content">
+          <h3>Grilling Tips For The Dog Days Of Summer</h3>
+          <p>By axilthemes</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=4" alt="">
+        <div class="card-content">
+          <h3>Barbecue Party Tips For A Truly Amazing Event</h3>
+          <p>By axilthemes</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+<body class="bg-black text-white">
+
+  <section class="max-w-7xl mx-auto py-10 px-5">
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Card 1 -->
+      <div class="space-y-3">
+        <img src="images (2).jfif" alt="image" class="w-full h-48 object-cover rounded-lg">
+        <h2 class="text-lg font-bold hover:text-blue-400 cursor-pointer">
+          Get the Illusion of Fuller Lashes by “Mascara-stamping.”
+        </h2>
+        <p class="text-sm text-gray-400">By axilthemes • 858 Views</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="space-y-3">
+        <img src="SOBK0622029_1560x880_desktop.jpeg" alt="image" class="w-full h-48 object-cover rounded-lg">
+        <h2 class="text-lg font-bold hover:text-blue-400 cursor-pointer">
+          Why Some People Almost Always Make/Save Money With World
+        </h2>
+        <p class="text-sm text-gray-400">By axilthemes • 800 Views</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="space-y-3">
+        <img src="Iqaluitrs.jpg" alt="image" class="w-full h-48 object-cover rounded-lg">
+        <span class="bg-green-500 text-black px-2 py-1 text-xs font-bold rounded">LIFESTYLE</span>
+        <h2 class="text-lg font-bold hover:text-blue-400 cursor-pointer">
+          Trip To Iqaluit In Nunavut A Canadian Arctic City
+        </h2>
+        <p class="text-sm text-gray-400">By axilthemes • 750 Views</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="space-y-3">
+        <img src="_128873413_kenyateasmall.jpg.webp" alt="image" class="w-full h-48 object-cover rounded-lg">
+        <span class="bg-blue-500 text-black px-2 py-1 text-xs font-bold rounded">SPORTS</span>
+        <h2 class="text-lg font-bold hover:text-blue-400 cursor-pointer">
+          Get The Boot A Birds Eye Look Into Mcs Boot Camps
+        </h2>
+        <p class="text-sm text-gray-400">By axilthemes • 660 Views</p>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="space-y-3">
+        <img src="images (3).jfif" alt="image" class="w-full h-48 object-cover rounded-lg">
+        <span class="bg-red-500 text-black px-2 py-1 text-xs font-bold rounded">FOOD</span>
+        <h2 class="text-lg font-bold hover:text-blue-400 cursor-pointer">
+          Grilling Tips For The Dog Days Of Summer
+        </h2>
+        <p class="text-sm text-gray-400">By axilthemes • 625 Views</p>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="space-y-3">
+        <img src="images (4).jfif" alt="image" class="w-full h-48 object-cover rounded-lg">
+        <span class="bg-green-500 text-black px-2 py-1 text-xs font-bold rounded">LIFESTYLE</span>
+        <h2 class="text-lg font-bold hover:text-blue-400 cursor-pointer">
+          Overcome The Feeling Of Being Overwhelmed
+        </h2>
+        <p class="text-sm text-gray-400">By axilthemes • 623 Views</p>
+      </div>
+
+    </div>
+  </section>
+
+
+    <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>World</h3>
+        <ul>
+          <li><a href="#">U.N.</a></li>
+          <li><a href="#">Conflicts</a></li>
+          <li><a href="#">Terrorism</a></li>
+          <li><a href="#">Disasters</a></li>
+          <li><a href="#">Global Economy</a></li>
+          <li><a href="#">Environment</a></li>
+          <li><a href="#">Religion</a></li>
+          <li><a href="#">Scandals</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>International</h3>
+        <ul>
+          <li><a href="#">Executive</a></li>
+          <li><a href="#">Senate</a></li>
+          <li><a href="#">House</a></li>
+          <li><a href="#">Judiciary</a></li>
+          <li><a href="#">Foreign Policy</a></li>
+          <li><a href="#">Polls</a></li>
+          <li><a href="#">Elections</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Entertainment</h3>
+        <ul>
+          <li><a href="#">Celebrity News</a></li>
+          <li><a href="#">Movies</a></li>
+          <li><a href="#">TV News</a></li>
+          <li><a href="#">Music News</a></li>
+          <li><a href="#">Style News</a></li>
+          <li><a href="#">Entertainment Video</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Business</h3>
+        <ul>
+          <li><a href="#">Markets</a></li>
+          <li><a href="#">Politics</a></li>
+          <li><a href="#">Technology</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Business Leaders</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Health</h3>
+        <ul>
+          <li><a href="#">Healthy Living</a></li>
+          <li><a href="#">Medical Research</a></li>
+          <li><a href="#">Mental Health</a></li>
+          <li><a href="#">Cancer</a></li>
+          <li><a href="#">Heart Health</a></li>
+          <li><a href="#">Children’s Health</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>About</h3>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Fox Around the World</a></li>
+          <li><a href="#">Advertise With Us</a></li>
+          <li><a href="#">Ad Choices</a></li>
+          <li><a href="#">Media Relations</a></li>
+          <li><a href="#">Compliance</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-logo">
+        <!-- <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/P_icon.svg" alt="Logo" width="25"> -->
+        <span>THE NEWS DETECTOR</span>
+      </div>
+      <div class="social-icons">
+        <a href="#">F</a>
+        <a href="#">X</a>
+        <a href="#">in</a>
+        <a href="#">▶</a>
+        <a href="#">P</a>
+      </div>
+    </div>
+  </footer>
+
+  
+</body>
+</html>

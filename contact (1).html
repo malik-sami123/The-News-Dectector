@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - The News Detector</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="contact (1).css">
+    <link rel="stylesheet" href="style1.css">
+        <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome for Icon -->
+<script src="https://kit.fontawesome.com/your-kit-id.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Nav bar here -->
+    <header class="bg-black border-b border-gray-800">
+  <!-- Top bar -->
+  <div class="flex justify-between items-center text-gray-400 text-sm px-6 py-2">
+    <div>September 30, 2025</div>
+    <div class="flex space-x-4">
+      <a href="#" class="hover:text-white">Advertisement</a>
+      <a href="#" class="hover:text-white">About</a>
+      <a href="#" class="hover:text-white">Contact</a>
+      <a href="#" class="hover:text-white">Facebook</a>
+      <a href="#" class="hover:text-white">X</a>
+    </div>
+  </div>
+  <!-- Main nav -->
+  <div class="flex justify-between items-center px-6 py-4">
+    <!-- Logo -->
+    <div class="flex items-center space-x-2">
+      <div class="w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center font-bold text-xl">ND</div>
+      <span class="text-white text-2xl font-bold">THE NEWS DETECTOR</span>
+    </div>
+      <!-- Links -->
+    <nav class="hidden md:flex space-x-6 text-white font-medium">
+      <a href="index2.html" class="nav-link">Home</a>
+      <a href="verify.html" class="nav-link">Verify</a>
+      <a href="weather (1).html" class="nav-link">Weather</a>
+      <a href="" class="nav-link">Technology</a>
+      <a href="about.html" class="nav-link">About us</a>
+      <a href="contact (1).html" class="nav-link">Contact</a>
+
+    </nav>
+  </div>
+</header>
+
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="container">
+                <h1 class="hero-title">Get In Touch</h1>
+                <p class="hero-subtitle">We're here to help you fight misinformation. Reach out to our expert team for support, partnerships, or to report suspicious content.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Methods Section -->
+    <section class="contact-methods">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="contact-card text-center">
+                        <i class="fas fa-exclamation-triangle contact-icon"></i>
+                        <h3 class="contact-title">Report Fake News</h3>
+                        <div class="priority-badge">HIGH PRIORITY</div>
+                        <p>Found suspicious content? Report it immediately for rapid analysis and verification by our AI system.</p>
+                        <button class="btn btn-primary-custom" onclick="openReportForm()">
+                            <i class="fas fa-flag me-2"></i>Report Now
+                        </button>
+                        <div class="response-time">Response: Within 15 minutes</div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="contact-card text-center">
+                        <i class="fas fa-handshake contact-icon"></i>
+                        <h3 class="contact-title">Partnership Inquiries</h3>
+                        <div class="priority-badge">BUSINESS</div>
+                        <p>Interested in integrating our AI technology? Let's discuss partnership opportunities and API access.</p>
+                        <button class="btn btn-primary-custom" onclick="openPartnershipForm()">
+                            <i class="fas fa-users me-2"></i>Partner With Us
+                        </button>
+                        <div class="response-time">Response: Within 24 hours</div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="contact-card text-center">
+                        <i class="fas fa-life-ring contact-icon"></i>
+                        <h3 class="contact-title">General Support</h3>
+                        <div class="priority-badge">SUPPORT</div>
+                        <p>Need help using our platform? Have questions about our accuracy ratings? We're here to assist you.</p>
+                        <button class="btn btn-primary-custom" onclick="openSupportForm()">
+                            <i class="fas fa-question-circle me-2"></i>Get Help
+                        </button>
+                        <div class="response-time">Response: Within 4 hours</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Contact Form Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Send Us a Message</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label for="firstName" class="form-label">
+                                        <i class="fas fa-user me-2"></i>First Name *
+                                    </label>
+                                    <input type="text" class="form-control" id="firstName" placeholder="Enter your first name" required>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label for="lastName" class="form-label">
+                                        <i class="fas fa-user me-2"></i>Last Name *
+                                    </label>
+                                    <input type="text" class="form-control" id="lastName" placeholder="Enter your last name" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label for="email" class="form-label">
+                                        <i class="fas fa-envelope me-2"></i>Email Address *
+                                    </label>
+                                    <input type="email" class="form-control" id="email" placeholder="your.email@example.com" required>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label for="phone" class="form-label">
+                                        <i class="fas fa-phone me-2"></i>Phone Number
+                                    </label>
+                                    <input type="tel" class="form-control" id="phone" placeholder="+1 (555) 123-4567">
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="subject" class="form-label">
+                                    <i class="fas fa-tag me-2"></i>Subject *
+                                </label>
+                                <select class="form-control" id="subject" required>
+                                    <option value="">Choose your inquiry type</option>
+                                    <option value="report">🚨 Report Fake News (Urgent)</option>
+                                    <option value="partnership">🤝 Partnership & Business</option>
+                                    <option value="support">💬 General Support</option>
+                                    <option value="api">🔧 API & Technical</option>
+                                    <option value="media">📺 Media & Press</option>
+                                    <option value="feedback">💡 Feedback & Suggestions</option>
+                                    <option value="other">❓ Other</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label for="priority" class="form-label">
+                                    <i class="fas fa-exclamation-circle me-2"></i>Priority Level
+                                </label>
+                                <select class="form-control" id="priority">
+                                    <option value="normal">Normal - General inquiry</option>
+                                    <option value="high">High - Urgent matter</option>
+                                    <option value="critical">Critical - Immediate attention needed</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label for="message" class="form-label">
+                                    <i class="fas fa-comment me-2"></i>Your Message *
+                                </label>
+                                <textarea class="form-control" id="message" rows="6" placeholder="Please provide detailed information about your inquiry. If reporting fake news, include the URL and why you believe it's false." required></textarea>
+                                <small class="text-muted mt-2 d-block">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    For fake news reports, please include: URL, source, and specific concerns
+                                </small>
+                            </div>
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="newsletter" style="background-color: #222; border-color: #444;">
+                                    <label class="form-check-label" for="newsletter">
+                                        Subscribe to our newsletter for updates on misinformation trends
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary-custom btn-lg">
+                                    <i class="fas fa-paper-plane me-2"></i>Send Message
+                                </button>
+                                <p class="mt-3 text-muted">
+                                    <i class="fas fa-shield-alt me-1"></i>
+                                    Your information is secure and will never be shared with third parties
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="info-card">
+                        <i class="fas fa-clock info-icon"></i>
+                        <h4 class="info-title">Response Times</h4>
+                        <div class="info-text">
+                            <strong style="color: var(--primary-red);">Fake News Reports:</strong> 15 minutes<br>
+                            <strong style="color: var(--primary-red);">General Support:</strong> 4 hours<br>
+                            <strong style="color: var(--primary-red);">Business Inquiries:</strong> 24 hours
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="info-card">
+                        <i class="fas fa-globe info-icon"></i>
+                        <h4 class="info-title">Global Coverage</h4>
+                        <div class="info-text">
+                            We monitor news in <strong style="color: var(--primary-red);">195 countries</strong> and support <strong style="color: var(--primary-red);">50+ languages</strong>. Our AI works 24/7 to detect misinformation worldwide.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="info-card">
+                        <i class="fas fa-award info-icon"></i>
+                        <h4 class="info-title">Our Commitment</h4>
+                        <div class="info-text">
+                            <strong style="color: var(--primary-red);">98% accuracy</strong> in fake news detection with continuous improvement through machine learning and expert verification.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    <i class="fas fa-question-circle me-3"></i>
+                                    How quickly can you verify if news is fake?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Our AI system can analyze and provide an accuracy score for most news articles within 30-90 seconds. For complex stories requiring deeper investigation, our expert team provides detailed analysis within 15 minutes for urgent reports.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    <i class="fas fa-shield-alt me-3"></i>
+                                    How accurate is your fake news detection?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Our system maintains a 98% accuracy rate through advanced machine learning algorithms, continuous training on new data, and verification by our expert fact-checking team. We provide percentage-based confidence scores for transparency.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    <i class="fas fa-code me-3"></i>
+                                    Do you offer API access for developers?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes! We offer comprehensive API access for businesses, news organizations, and developers. Contact our partnership team to discuss integration options, pricing, and technical requirements for your specific use case.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    <i class="fas fa-language me-3"></i>
+                                    What languages do you support?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We currently support over 50 languages including English, Spanish, French, German, Arabic, Chinese, Hindi, and many more. Our AI is continuously trained to improve accuracy across all supported languages.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    <i class="fas fa-user-secret me-3"></i>
+                                    Is my data and privacy protected?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Absolutely. We follow strict privacy protocols and never store personal information unnecessarily. All communications are encrypted, and we comply with GDPR, CCPA, and other international privacy regulations. Your data is never shared with third parties.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-check-circle me-2"></i>Message Sent Successfully!
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center">
+                        <i class="fas fa-paper-plane" style="font-size: 3rem; color: var(--primary-red); margin-bottom: 20px;"></i>
+                        <h6 style="color: var(--primary-red); margin-bottom: 15px;">Thank you for contacting The News Detector!</h6>
+                        <p>We've received your message and our team will respond based on your priority level:</p>
+                        <div id="responseTimeInfo" style="background: rgba(255, 0, 76, 0.1); padding: 15px; border-radius: 10px; margin: 15px 0;">
+                            <!-- Dynamic response time will be inserted here -->
+                        </div>
+                        <p class="mb-0">You'll receive a confirmation email shortly with your ticket number for reference.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary-custom" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Form Modal -->
+    <div class="modal fade" id="reportModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-flag me-2"></i>Report Fake News - Urgent
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="reportForm">
+                        <div class="mb-3">
+                            <label for="reportUrl" class="form-label">
+                                <i class="fas fa-link me-2"></i>News Article URL *
+                            </label>
+                            <input type="url" class="form-control" id="reportUrl" placeholder="https://example.com/news-article" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reportReason" class="form-label">
+                                <i class="fas fa-exclamation-triangle me-2"></i>Why do you believe this is fake? *
+                            </label>
+                            <select class="form-control" id="reportReason" required>
+                                <option value="">Select a reason</option>
+                                <option value="false-claims">Contains false factual claims</option>
+                                <option value="manipulated-media">Manipulated images/videos</option>
+                                <option value="misleading-headline">Misleading headline</option>
+                                <option value="fabricated-quotes">Fabricated quotes or sources</option>
+                                <option value="conspiracy">Conspiracy theory</option>
+                                <option value="satire-misrepresented">Satire presented as real news</option>
+                                <option value="other">Other (please specify)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reportDetails" class="form-label">
+                                <i class="fas fa-comment me-2"></i>Additional Details
+                            </label>
+                            <textarea class="form-control" id="reportDetails" rows="4" placeholder="Provide any additional context, evidence, or concerns about this content..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reporterEmail" class="form-label">
+                                <i class="fas fa-envelope me-2"></i>Your Email (for updates)
+                            </label>
+                            <input type="email" class="form-control" id="reporterEmail" placeholder="your.email@example.com">
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary-custom">
+                                <i class="fas fa-paper-plane me-2"></i>Submit Report
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'986a3bb7b61bb7f7',t:'MTc1OTEzNTgzMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+    <script src="contact (1).js"></script>
+    
+    <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>World</h3>
+        <ul>
+          <li><a href="#">U.N.</a></li>
+          <li><a href="#">Conflicts</a></li>
+          <li><a href="#">Terrorism</a></li>
+          <li><a href="#">Disasters</a></li>
+          <li><a href="#">Global Economy</a></li>
+          <li><a href="#">Environment</a></li>
+          <li><a href="#">Religion</a></li>
+          <li><a href="#">Scandals</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>International</h3>
+        <ul>
+          <li><a href="#">Executive</a></li>
+          <li><a href="#">Senate</a></li>
+          <li><a href="#">House</a></li>
+          <li><a href="#">Judiciary</a></li>
+          <li><a href="#">Foreign Policy</a></li>
+          <li><a href="#">Polls</a></li>
+          <li><a href="#">Elections</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Entertainment</h3>
+        <ul>
+          <li><a href="#">Celebrity News</a></li>
+          <li><a href="#">Movies</a></li>
+          <li><a href="#">TV News</a></li>
+          <li><a href="#">Music News</a></li>
+          <li><a href="#">Style News</a></li>
+          <li><a href="#">Entertainment Video</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Business</h3>
+        <ul>
+          <li><a href="#">Markets</a></li>
+          <li><a href="#">Politics</a></li>
+          <li><a href="#">Technology</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Business Leaders</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Health</h3>
+        <ul>
+          <li><a href="#">Healthy Living</a></li>
+          <li><a href="#">Medical Research</a></li>
+          <li><a href="#">Mental Health</a></li>
+          <li><a href="#">Cancer</a></li>
+          <li><a href="#">Heart Health</a></li>
+          <li><a href="#">Children’s Health</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>About</h3>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Fox Around the World</a></li>
+          <li><a href="#">Advertise With Us</a></li>
+          <li><a href="#">Ad Choices</a></li>
+          <li><a href="#">Media Relations</a></li>
+          <li><a href="#">Compliance</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-logo">
+        <!-- <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/P_icon.svg" alt="Logo" width="25"> -->
+        <span>THE NEWS DETECTOR</span>
+      </div>
+      <div class="social-icons">
+        <a href="#">F</a>
+        <a href="#">X</a>
+        <a href="#">in</a>
+        <a href="#">▶</a>
+        <a href="#">P</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

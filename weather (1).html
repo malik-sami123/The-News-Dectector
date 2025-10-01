@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Weather Intelligence Platform - Complete Weather Center</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+ <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome for Icon -->
+<script src="https://kit.fontawesome.com/your-kit-id.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="weather (1).css">
+    <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+
+
+    <header class="bg-black border-b border-gray-800">
+  <!-- Top bar -->
+  <div class="flex justify-between items-center text-gray-400 text-sm px-6 py-2">
+    <div>September 30, 2025</div>
+    <div class="flex space-x-4">
+      <a href="#" class="hover:text-white">Advertisement</a>
+      <a href="#" class="hover:text-white">About</a>
+      <a href="#" class="hover:text-white">Contact</a>
+      <a href="#" class="hover:text-white">Facebook</a>
+      <a href="#" class="hover:text-white">X</a>
+    </div>
+  </div>
+  <!-- Main nav -->
+  <div class="flex justify-between items-center px-6 py-4">
+    <!-- Logo -->
+    <div class="flex items-center space-x-2">
+      <div class="w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center font-bold text-xl">ND</div>
+      <span class="text-white text-2xl font-bold">THE NEWS DETECTOR</span>
+    </div>
+    <!-- Links -->
+    <nav class="hidden md:flex space-x-6 text-white font-medium">
+      <a href="index2.html" class="nav-link">Home</a>
+      <a href="verify.html" class="nav-link">Verify</a>
+      <a href="weather (1).html" class="nav-link">Weather</a>
+      <a href="" class="nav-link">Technology</a>
+      <a href="about.html" class="nav-link">About us</a>
+      <a href="contact (1).html" class="nav-link">Contact</a>
+
+    </nav>
+  </div>
+</header>
+    <!-- ===== MAIN HEADER ===== -->
+    <div class="main-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h1><i class="fas fa-satellite-dish me-3"></i>Ultimate Weather Intelligence Platform</h1>
+                    <p class="lead mb-0">Complete Global Weather Center • Real-time Data • Advanced Analytics •
+                        Comprehensive Forecasting</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid px-4">
+        <!-- ===== GLOBAL WEATHER OVERVIEW ===== -->
+        <div class="weather-widget">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-globe-americas widget-icon"></i>
+                    Global Weather Overview
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-clock me-1"></i>
+                    Last updated: <span id="lastUpdate">--:--</span>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-thermometer-half"></i></div>
+                    <div class="metric-value" id="globalAvgTemp">--°</div>
+                    <div class="metric-label">Global Average</div>
+                    <div class="metric-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>+0.5°C from yesterday
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-eye"></i></div>
+                    <div class="metric-value" id="citiesMonitored">200K+</div>
+                    <div class="metric-label">Cities Monitored</div>
+                    <div class="metric-trend trend-stable">
+                        <i class="fas fa-minus"></i>Real-time coverage
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="metric-value" id="activeAlerts">12</div>
+                    <div class="metric-label">Active Alerts</div>
+                    <div class="metric-trend trend-down">
+                        <i class="fas fa-arrow-down"></i>-3 from yesterday
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-satellite"></i></div>
+                    <div class="metric-value" id="dataAccuracy">98.5%</div>
+                    <div class="metric-label">Data Accuracy</div>
+                    <div class="metric-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>+0.2% improvement
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== QUICK SEARCH AND CONTROLS ===== -->
+        <div class="controls-container">
+            <div class="row align-items-end">
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <label for="citySearch" class="form-label text-light fw-bold">
+                        <i class="fas fa-map-marker-alt me-2"></i>Search Any City Worldwide
+                    </label>
+                    <input type="text" class="form-control search-input" id="citySearch"
+                        placeholder="Enter city name (e.g., Karachi, London, Dubai)">
+                </div>
+                <div class="col-lg-2 col-md-6 mb-3">
+                    <label for="unitSelect" class="form-label text-light fw-bold">
+                        <i class="fas fa-thermometer-half me-2"></i>Units
+                    </label>
+                    <select class="form-select" id="unitSelect">
+                        <option value="metric">Celsius (°C)</option>
+                        <option value="imperial">Fahrenheit (°F)</option>
+                        <option value="kelvin">Kelvin (K)</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-3">
+                    <label for="languageSelect" class="form-label text-light fw-bold">
+                        <i class="fas fa-language me-2"></i>Language
+                    </label>
+                    <select class="form-select" id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="ur">Urdu</option>
+                        <option value="ar">Arabic</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-3">
+                    <button class="btn btn-primary w-100" onclick="searchWeather()">
+                        <i class="fas fa-search me-2"></i>Get Weather
+                    </button>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-3">
+                    <button class="btn btn-primary w-100" onclick="getCurrentLocation()">
+                        <i class="fas fa-location-arrow me-2"></i>My Location
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="row mt-3">
+                <div class="col-12">
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline-light btn-sm" onclick="refreshAllData()">
+                            <i class="fas fa-sync-alt me-1"></i>Refresh All
+                        </button>
+                        <button class="btn btn-outline-light btn-sm" onclick="toggleFavorites()">
+                            <i class="fas fa-star me-1"></i>Show Favorites
+                        </button>
+                        <button class="btn btn-outline-light btn-sm" onclick="exportData()">
+                            <i class="fas fa-download me-1"></i>Export Data
+                        </button>
+                        <button class="btn btn-outline-light btn-sm" onclick="shareWeather()">
+                            <i class="fas fa-share me-1"></i>Share
+                        </button>
+                        <button class="btn btn-outline-light btn-sm" onclick="enableNotifications()">
+                            <i class="fas fa-bell me-1"></i>Notifications
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SEARCH RESULTS ===== -->
+        <div id="searchResults"></div>
+
+        <!-- ===== PAKISTAN WEATHER NETWORK ===== -->
+        <div class="weather-widget">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-flag widget-icon"></i>
+                    Pakistan Weather Network 🇵🇰
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-map-marker-alt me-1"></i>
+                    12 Major Cities • Real-time Updates
+                </div>
+            </div>
+            <div class="row" id="pakistanWeather">
+                <!-- Pakistan weather cards will be loaded here -->
+            </div>
+        </div>
+
+        <!-- ===== GLOBAL WEATHER CENTERS ===== -->
+        <div class="weather-widget">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-globe widget-icon"></i>
+                    Global Weather Centers
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-building me-1"></i>
+                    20 International Cities • Live Data
+                </div>
+            </div>
+            <div class="row" id="globalWeather">
+                <!-- Global weather cards will be loaded here -->
+            </div>
+        </div>
+
+        <!-- ===== REGIONAL COVERAGE ===== -->
+        <div class="weather-widget">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-map-marked-alt widget-icon"></i>
+                    Regional Weather Coverage
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-globe-asia me-1"></i>
+                    South Asia & Middle East Focus
+                </div>
+            </div>
+            <div class="row" id="regionalWeather">
+                <!-- Regional weather cards will be loaded here -->
+            </div>
+        </div>
+
+        <!-- ===== 24-HOUR DETAILED FORECAST ===== -->
+        <div class="weather-widget">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-clock widget-icon"></i>
+                    24-Hour Detailed Forecast
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-chart-line me-1"></i>
+                    Hourly temperature, precipitation & wind data
+                </div>
+            </div>
+            <div class="d-flex overflow-auto pb-3" id="hourlyForecast">
+                <!-- Hourly forecast items will be loaded here -->
+            </div>
+        </div>
+
+        <!-- ===== 7-DAY EXTENDED FORECAST ===== -->
+        <div class="weather-widget">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-calendar-week widget-icon"></i>
+                    7-Day Extended Forecast
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-calendar-alt me-1"></i>
+                    Complete weekly weather outlook
+                </div>
+            </div>
+            <div class="row" id="dailyForecast">
+                <!-- Daily forecast items will be loaded here -->
+            </div>
+        </div>
+
+        <!-- ===== WEATHER TRENDS CHART ===== -->
+        <div class="weather-widget">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-chart-line widget-icon"></i>
+                    Temperature & Humidity Trends
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-analytics me-1"></i>
+                    Interactive weather analytics
+                </div>
+            </div>
+            <!-- <canvas id="weatherChart" width="400" height="200"></canvas> -->
+        </div>
+
+<!-- ===== CITY COMPARISON TOOL ===== -->
+        <div class="weather-widget">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-balance-scale widget-icon"></i>
+                    City Weather Comparison Tool
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-chart-bar me-1"></i>
+                    Compare weather conditions across multiple cities
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-4 mb-3">
+                    <input type="text" class="form-control search-input" id="compareCity1"
+                        placeholder="Enter first city">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <input type="text" class="form-control search-input" id="compareCity2"
+                        placeholder="Enter second city">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <button class="btn btn-primary w-100" onclick="compareCities()">
+                        <i class="fas fa-balance-scale me-2"></i>Compare Cities
+                    </button>
+                </div>
+            </div>
+
+            <div id="comparisonResults">
+                <!-- Comparison results will be displayed here -->
+            </div>
+        </div>
+
+
+        <!-- ===== LIVE WEATHER RADAR ===== -->
+        <div class="weather-widget">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-satellite widget-icon"></i>
+                    Live Weather Radar
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-broadcast-tower me-1"></i>
+                    Real-time precipitation & storm tracking
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8 mb-4">
+                    <div class="radar-display" id="radarDisplay"
+                        style="height: 500px; background: linear-gradient(45deg, #0c0c0c, #1a1a1a); border-radius: 15px; border: 2px solid var(--secondary-pink); position: relative; overflow: hidden;">
+                        <canvas id="radarCanvas" width="100%" height="500"
+                            style="width: 100%; height: 100%; border-radius: 15px;"></canvas>
+                        <div class="radar-overlay"
+                            style="position: absolute; top: 10px; left: 10px; background: rgba(12, 12, 12, 0.8); padding: 10px; border-radius: 10px; color: white; font-size: 12px;">
+                            <div><strong>Live Radar</strong></div>
+                            <div id="radarTime">--:--</div>
+                            <div id="radarLocation">Global View</div>
+                        </div>
+                        <div class="radar-controls" style="position: absolute; bottom: 10px; right: 10px;">
+                            <button class="btn btn-sm btn-primary me-2" onclick="toggleRadarAnimation()"
+                                id="radarPlayBtn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-light" onclick="resetRadarView()">
+                                <i class="fas fa-refresh"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="weather-widget" style="margin-bottom: 0;">
+                        <h5 class="text-primary mb-3">
+                            <i class="fas fa-sliders-h me-2"></i>Radar Controls
+                        </h5>
+
+                        <div class="mb-3">
+                            <label class="form-label text-light">Radar Type</label>
+                            <select class="form-select" id="radarType" onchange="updateRadarDisplay()">
+                                <option value="precipitation">Precipitation</option>
+                                <option value="temperature">Temperature</option>
+                                <option value="wind">Wind Speed</option>
+                                <option value="clouds">Cloud Cover</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-light">Time Range</label>
+                            <select class="form-select" id="radarTimeRange" onchange="updateRadarDisplay()">
+                                <option value="3">Last 3 Hours</option>
+                                <option value="6">Last 6 Hours</option>
+                                <option value="12">Last 12 Hours</option>
+                                <option value="24">Last 24 Hours</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-light">Animation Speed</label>
+                            <input type="range" class="form-range" id="radarSpeed" min="1" max="10" value="5"
+                                oninput="updateRadarSpeed(this.value)">
+                            <div class="text-center text-muted mt-1"><span id="speedValue">5</span>x</div>
+                        </div>
+
+                        <div class="radar-legend">
+                            <h6 class="text-primary">Legend</h6>
+                            <div class="d-flex align-items-center mb-2">
+                                <span
+                                    style="width: 20px; height: 20px; background: #00ff00; border-radius: 3px; margin-right: 0.5rem;"></span>
+                                <span class="text-light">Light Rain</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <span
+                                    style="width: 20px; height: 20px; background: #ffff00; border-radius: 3px; margin-right: 0.5rem;"></span>
+                                <span class="text-light">Moderate Rain</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <span
+                                    style="width: 20px; height: 20px; background: #ff8800; border-radius: 3px; margin-right: 0.5rem;"></span>
+                                <span class="text-light">Heavy Rain</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span
+                                    style="width: 20px; height: 20px; background: #ff0000; border-radius: 3px; margin-right: 0.5rem;"></span>
+                                <span class="text-light">Severe Weather</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== INTERACTIVE WEATHER MAPS ===== -->
+        <div class="weather-widget">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-map-marked-alt widget-icon"></i>
+                    Interactive Weather Maps
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-layer-group me-1"></i>
+                    Multiple weather layers & overlays
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="weather-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5><i class="fas fa-thermometer-half text-danger me-2"></i>Temperature Map</h5>
+                            <button class="btn btn-sm btn-outline-primary" onclick="openFullMap('temperature')">View
+                                Full</button>
+                        </div>
+                        <canvas id="tempMap" class="map-canvas" width="400" height="300"
+                            style="width: 100%; height: 300px;" onclick="openFullMap('temperature')"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="weather-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5><i class="fas fa-cloud-rain text-primary me-2"></i>Precipitation Map</h5>
+                            <button class="btn btn-sm btn-outline-primary" onclick="openFullMap('precipitation')">View
+                                Full</button>
+                        </div>
+                        <canvas id="precipMap" class="map-canvas" width="400" height="300"
+                            style="width: 100%; height: 300px;" onclick="openFullMap('precipitation')"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="weather-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5><i class="fas fa-wind text-success me-2"></i>Wind Patterns</h5>
+                            <button class="btn btn-sm btn-outline-primary" onclick="openFullMap('wind')">View
+                                Full</button>
+                        </div>
+                        <canvas id="windMap" class="map-canvas" width="400" height="300"
+                            style="width: 100%; height: 300px;" onclick="openFullMap('wind')"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="weather-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5><i class="fas fa-smog text-warning me-2"></i>Air Quality</h5>
+                            <button class="btn btn-sm btn-outline-primary" onclick="openFullMap('airquality')">View
+                                Full</button>
+                        </div>
+                        <canvas id="airMap" class="map-canvas" width="400" height="300"
+                            style="width: 100%; height: 300px;" onclick="openFullMap('airquality')"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== WEATHER ALERTS & WARNINGS ===== -->
+        <div class="weather-widget">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-exclamation-triangle widget-icon"></i>
+                    Active Weather Alerts & Warnings
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-broadcast-tower me-1"></i>
+                    Real-time severe weather notifications
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-3 mb-3">
+                    <div class="weather-card text-center">
+                        <i class="fas fa-bolt"
+                            style="font-size: 2rem; color: var(--primary-pink); margin-bottom: 1rem;"></i>
+                        <h6>Severe Weather</h6>
+                        <span class="badge bg-danger position-absolute top-0 end-0 m-2">3</span>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="weather-card text-center">
+                        <i class="fas fa-cloud-rain"
+                            style="font-size: 2rem; color: var(--primary-pink); margin-bottom: 1rem;"></i>
+                        <h6>Heavy Rain</h6>
+                        <span class="badge bg-warning position-absolute top-0 end-0 m-2">7</span>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="weather-card text-center">
+                        <i class="fas fa-wind"
+                            style="font-size: 2rem; color: var(--primary-pink); margin-bottom: 1rem;"></i>
+                        <h6>High Winds</h6>
+                        <span class="badge bg-info position-absolute top-0 end-0 m-2">2</span>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="weather-card text-center">
+                        <i class="fas fa-thermometer-full"
+                            style="font-size: 2rem; color: var(--primary-pink); margin-bottom: 1rem;"></i>
+                        <h6>Heat Wave</h6>
+                        <span class="badge bg-danger position-absolute top-0 end-0 m-2">5</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="alertsList">
+                <div class="weather-alert">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-exclamation-triangle text-warning me-3" style="font-size: 2rem;"></i>
+                        <div>
+                            <h5 class="mb-1">Severe Thunderstorm Warning</h5>
+                            <p class="mb-1">Active until 11:30 PM - Karachi, Sindh</p>
+                            <small class="text-muted">Heavy rain, lightning, and strong winds expected. Seek shelter
+                                immediately.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ADVANCED WEATHER ANALYSIS ===== -->
+        <!-- <div class="weather-widget">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-chart-line widget-icon"></i>
+                    Advanced Weather Analysis
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-calculator me-1"></i>
+                    Statistical analysis & weather patterns
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8 mb-4">
+                    <div class="chart-container">
+                        <canvas id="analysisChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="weather-card">
+                        <h5 class="text-primary mb-3">Weather Statistics</h5>
+
+                        <div
+                            class="d-flex justify-content-between align-items-center py-2 border-bottom border-secondary">
+                            <span class="text-light">Average Temperature</span>
+                            <span class="text-primary fw-bold">24.5°C</span>
+                        </div>
+                        <div
+                            class="d-flex justify-content-between align-items-center py-2 border-bottom border-secondary">
+                            <span class="text-light">Humidity Range</span>
+                            <span class="text-primary fw-bold">45-78%</span>
+                        </div>
+                        <div
+                            class="d-flex justify-content-between align-items-center py-2 border-bottom border-secondary">
+                            <span class="text-light">Wind Speed Avg</span>
+                            <span class="text-primary fw-bold">12.3 km/h</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center py-2">
+                            <span class="text-light">Pressure Trend</span>
+                            <span class="text-success fw-bold">Rising</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+
+        
+        <!-- ===== MARINE WEATHER CONDITIONS ===== -->
+        <div class="weather-widget">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-ship widget-icon"></i>
+                    Marine Weather Conditions
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-water me-1"></i>
+                    Ocean conditions, tides & maritime forecasts
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-water"></i></div>
+                    <div class="metric-value">2.1m</div>
+                    <div class="metric-label">Wave Height</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-compass"></i></div>
+                    <div class="metric-value">SW</div>
+                    <div class="metric-label">Wave Direction</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-clock"></i></div>
+                    <div class="metric-value">8.5s</div>
+                    <div class="metric-label">Wave Period</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-eye"></i></div>
+                    <div class="metric-value">15km</div>
+                    <div class="metric-label">Visibility</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== AVIATION WEATHER REPORTS ===== -->
+        <div class="weather-widget">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-plane widget-icon"></i>
+                    Aviation Weather Reports
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-cloud me-1"></i>
+                    METAR, TAF & flight conditions
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="weather-card">
+                        <h5><i class="fas fa-plane-departure me-2"></i>METAR Reports</h5>
+                        <div
+                            style="background: rgba(12, 12, 12, 0.8); border: 1px solid var(--secondary-pink); border-radius: 10px; padding: 1rem; margin-top: 1rem; font-family: 'Courier New', monospace; color: var(--light-gray); word-break: break-all;">
+                            <code>OPKC 121200Z 27008KT 9999 FEW020 SCT100 25/18 Q1013 NOSIG</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="weather-card">
+                        <h5><i class="fas fa-plane-arrival me-2"></i>TAF Forecasts</h5>
+                        <div
+                            style="background: rgba(12, 12, 12, 0.8); border: 1px solid var(--secondary-pink); border-radius: 10px; padding: 1rem; margin-top: 1rem; font-family: 'Courier New', monospace; color: var(--light-gray); word-break: break-all;">
+                            <code>TAF OPKC 121100Z 1212/1318 27010KT 9999 SCT020 BKN100</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== AGRICULTURAL WEATHER INTELLIGENCE ===== -->
+        <div class="weather-widget">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-seedling widget-icon"></i>
+                    Agricultural Weather Intelligence
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-leaf me-1"></i>
+                    Crop conditions, soil temperature & farming insights
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-thermometer-half"></i></div>
+                    <div class="metric-value">22°C</div>
+                    <div class="metric-label">Soil Temperature</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-tint"></i></div>
+                    <div class="metric-value">65%</div>
+                    <div class="metric-label">Soil Moisture</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-sun"></i></div>
+                    <div class="metric-value">8.5h</div>
+                    <div class="metric-label">Daylight Hours</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-cloud-rain"></i></div>
+                    <div class="metric-value">12mm</div>
+                    <div class="metric-label">Weekly Rainfall</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== LOADING INDICATOR ===== -->
+        <div class="loading d-none" id="loadingIndicator">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-3">Fetching comprehensive weather data...</p>
+        </div>
+
+        <!-- ===== COMPREHENSIVE PLATFORM STATISTICS ===== -->
+        <div class="weather-widget mt-5">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-chart-bar widget-icon"></i>
+                    Ultimate Weather Platform Statistics & Capabilities
+                </div>
+                <div class="text-muted">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Complete platform overview & technical specifications
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-sync-alt"></i></div>
+                        <div class="metric-value">10min</div>
+                        <div class="metric-label">Live Updates</div>
+                        <div class="metric-trend trend-stable">
+                            <i class="fas fa-clock"></i>Real-time refresh
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-satellite"></i></div>
+                        <div class="metric-value">200K+</div>
+                        <div class="metric-label">Global Cities</div>
+                        <div class="metric-trend trend-up">
+                            <i class="fas fa-globe"></i>Worldwide coverage
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="metric-value">98.5%</div>
+                        <div class="metric-label">Data Accuracy</div>
+                        <div class="metric-trend trend-up">
+                            <i class="fas fa-check-circle"></i>Highly reliable
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-calendar-week"></i></div>
+                        <div class="metric-value">7 Days</div>
+                        <div class="metric-label">Forecast Range</div>
+                        <div class="metric-trend trend-stable">
+                            <i class="fas fa-calendar-alt"></i>Extended outlook
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <div class="metric-value">100%</div>
+                        <div class="metric-label">Responsive</div>
+                        <div class="metric-trend trend-up">
+                            <i class="fas fa-devices"></i>All devices
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-language"></i></div>
+                        <div class="metric-value">5+</div>
+                        <div class="metric-label">Languages</div>
+                        <div class="metric-trend trend-stable">
+                            <i class="fas fa-globe-americas"></i>Multi-lingual
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.js"></script>
+
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'987303c33050fbff',t:'MTc1OTIyNzkxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+    <script src="weather (2).js"></script>
+     <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>World</h3>
+        <ul>
+          <li><a href="#">U.N.</a></li>
+          <li><a href="#">Conflicts</a></li>
+          <li><a href="#">Terrorism</a></li>
+          <li><a href="#">Disasters</a></li>
+          <li><a href="#">Global Economy</a></li>
+          <li><a href="#">Environment</a></li>
+          <li><a href="#">Religion</a></li>
+          <li><a href="#">Scandals</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>International</h3>
+        <ul>
+          <li><a href="#">Executive</a></li>
+          <li><a href="#">Senate</a></li>
+          <li><a href="#">House</a></li>
+          <li><a href="#">Judiciary</a></li>
+          <li><a href="#">Foreign Policy</a></li>
+          <li><a href="#">Polls</a></li>
+          <li><a href="#">Elections</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Entertainment</h3>
+        <ul>
+          <li><a href="#">Celebrity News</a></li>
+          <li><a href="#">Movies</a></li>
+          <li><a href="#">TV News</a></li>
+          <li><a href="#">Music News</a></li>
+          <li><a href="#">Style News</a></li>
+          <li><a href="#">Entertainment Video</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Business</h3>
+        <ul>
+          <li><a href="#">Markets</a></li>
+          <li><a href="#">Politics</a></li>
+          <li><a href="#">Technology</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Business Leaders</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Health</h3>
+        <ul>
+          <li><a href="#">Healthy Living</a></li>
+          <li><a href="#">Medical Research</a></li>
+          <li><a href="#">Mental Health</a></li>
+          <li><a href="#">Cancer</a></li>
+          <li><a href="#">Heart Health</a></li>
+          <li><a href="#">Children’s Health</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>About</h3>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Fox Around the World</a></li>
+          <li><a href="#">Advertise With Us</a></li>
+          <li><a href="#">Ad Choices</a></li>
+          <li><a href="#">Media Relations</a></li>
+          <li><a href="#">Compliance</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-logo">
+        <!-- <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/P_icon.svg" alt="Logo" width="25"> -->
+        <span>THE NEWS DETECTOR</span>
+      </div>
+      <div class="social-icons">
+        <a href="#">F</a>
+        <a href="#">X</a>
+        <a href="#">in</a>
+        <a href="#">▶</a>
+        <a href="#">P</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

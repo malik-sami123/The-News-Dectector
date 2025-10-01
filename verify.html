@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Verification - The News Detector</title>
+     <!-- ✅ Font Awesome CDN -->
+      <link rel="stylesheet" href="style1.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        white: {
+                            50: '#ff004c, #dbdad7, #e04199, #0c0c0c',
+                            100: '#dbdad7',
+                            200: '#e04199',
+                            300: '#f4b5b5',
+                            400: '#ff004',
+                            500: '#0c0c0c',
+                            600: ' #e04199',
+                            700: '#0c0c0c',
+                            800: '#dbdad7',
+                            900: '#e04199',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #000000 100%);
+            
+        }
+        
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #ff004c 0%, #ff004c 100%);
+        }
+        
+        .maroon-gradient {
+            background: linear-gradient(135deg, #e04199 0%, #e04199 100%);
+        }
+        
+        .black-gradient {
+            background: linear-gradient(135deg, #dbdad7 0%, #ffffff 100%);
+        }
+        
+        .verification-card {
+            transition: all 0.3s ease;
+            border: 2px solid #f1f5f9;
+        }
+        
+        .verification-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(139, 0, 0, 0.15);
+            border-color: #ff004c;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .analyzing {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .result-fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .progress-bar {
+            transition: width 0.4s ease;
+        }
+        
+        .feature-card {
+            background: linear-gradient(145deg, #141414 0%, #080808 100%);
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            border-color: #000000;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-divider {
+            background: linear-gradient(90deg, transparent 0%, #dbdad7 50%, transparent 100%);
+            height: 2px;
+            margin: 4rem 0;
+        }
+    </style>
+</head>
+
+<nav class="navbar">
+    <header class="bg-black border-b border-gray-800">
+  <!-- Top bar -->
+  <div class="flex justify-between items-center text-gray-400 text-sm px-6 py-2">
+    <div>September 28, 2025</div>
+    <div class="flex space-x-4">
+      <a href="#" class="hover:text-white">Advertisement</a>
+      <a href="#" class="hover:text-white">About</a>
+      <a href="#" class="hover:text-white">Contact</a>
+      <a href="#" class="hover:text-white">Facebook</a>
+      <a href="#" class="hover:text-white">X</a>
+    </div>
+  </div>
+  <!-- Main nav -->
+  <div class="flex justify-between items-center px-6 py-4">
+    <!-- Logo -->
+    <div class="flex items-center space-x-2">
+      <div class="w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center font-bold text-xl">ND</div>
+      <span class="text-white text-2xl font-bold">THE NEWS DETECTOR</span>
+    </div>
+     <!-- Links -->
+    <nav class="hidden md:flex space-x-6 text-white font-medium">
+      <a href="index2.html" class="nav-link">Home</a>
+      <a href="verify.html" class="nav-link">Verify</a>
+      <a href="weather (1).html" class="nav-link">Weather</a>
+      <a href="" class="nav-link">Technology</a>
+      <a href="about.html" class="nav-link">About us</a>
+      <a href="contact (1).html" class="nav-link">Contact</a>
+
+    </nav>
+  </div>
+</header>
+
+  </nav>
+
+ 
+
+
+
+
+
+
+
+    <!-- Header -->
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The News Detector - Navbar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+   
+   
+
+    <script>
+        function toggleMobileMenu() {
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const hamburger = document.querySelector('.hamburger');
+            
+            mobileMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const hamburger = document.querySelector('.hamburger');
+            
+            if (!mobileMenu.contains(event.target) && !hamburger.contains(event.target)) {
+                mobileMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
+        });
+        
+        // Search animation click handler
+        document.querySelector('.search-icon').addEventListener('click', function() {
+            alert('Search functionality activated!');
+        });
+        
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 8px 30px rgba(127, 29, 29, 0.4)';
+            } else {
+                navbar.style.boxShadow = '0 4px 20px rgba(127, 29, 29, 0.3)';
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'976df69376b29081',t:'MTc1NjQ5MDU4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-16">
+        <!-- Hero Section -->
+        <section class="text-center mb-20">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-6xl lg:text-7xl font-bold text-white mb-8 leading-tight">
+                    Verify News <span class="text-maroon-600">Authenticity</span>
+                </h2>
+                <p class="text-2xl text-white mb-12 leading-relaxed max-w-4xl mx-auto">
+                    Submit any news article, headline, or claim and our advanced AI-powered system will analyze it for authenticity, 
+                    checking multiple sources, fact-checking databases, and credibility indicators to determine if it's real or fake news.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                    <div class="flex flex-col items-center text-center p-4 bg-white rounded-lg shadow-md border-2 border-gray-100 hover:border-maroon-600 transition-all">
+                        <svg class="w-8 h-8 text-maroon-600 mb-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <h3 class="font-semibold text-black mb-1 text-sm">AI-Powered Analysis</h3>
+                        <p class="text-xs text-gray-600">Advanced machine learning algorithms</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center p-4 bg-white rounded-lg shadow-md border-2 border-gray-100 hover:border-maroon-600 transition-all">
+                        <svg class="w-8 h-8 text-maroon-600 mb-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clip-rule="evenodd"/>
+                        </svg>
+                        <h3 class="font-semibold text-black mb-1 text-sm">Real-time Results</h3>
+                        <p class="text-xs text-gray-600">Instant verification in seconds</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center p-4 bg-white rounded-lg shadow-md border-2 border-gray-100 hover:border-maroon-600 transition-all">
+                        <svg class="w-8 h-8 text-maroon-600 mb-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <h3 class="font-semibold text-black mb-1 text-sm">Secure & Private</h3>
+                        <p class="text-xs text-gray-600">Your data stays protected</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center p-4 bg-white rounded-lg shadow-md border-2 border-gray-100 hover:border-maroon-600 transition-all">
+                        <svg class="w-8 h-8 text-maroon-600 mb-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                        <h3 class="font-semibold text-black mb-1 text-sm">Multiple Sources</h3>
+                        <p class="text-xs text-gray-600">Cross-referenced verification</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Verification Form -->
+        <section class="max-w-6xl mx-auto mb-20">
+            <div class="bg-black rounded-3xl shadow-2xl p-12 border-2 border-gray-100">
+                <div class="mb-12 text-center">
+                    <h3 class="text-4xl font-bold text-white mb-6">Submit News for Verification</h3>
+                    <p class="text-xl text-white-600 max-w-3xl mx-auto">Paste the news article, headline, or claim you want to verify. Our advanced AI system will analyze it instantly using multiple verification methods.</p>
+                </div>
+
+                <form id="verification-form" class="space-y-8">
+                    <!-- Input Methods -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                        <button type="button" class="input-method active flex items-center justify-center p-6 border-3 border-maroon-600 bg-maroon-50 text-white rounded-xl font-bold text-lg transition-all transform hover:scale-105" data-method="text">
+                            <svg class="w-6 h-6 mr-3"  viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/>
+                            </svg>
+                            Text Input
+                        </button>
+                        <button type="button" class="input-method flex items-center justify-center p-6 border-3 border-gray-300 text-white rounded-xl font-bold text-lg hover:border-maroon-600 hover:text-white hover:bg-maroon-50 transition-all transform hover:scale-105" data-method="url">
+                            <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd"/>
+                            </svg>
+                            URL Link
+                        </button>
+                        <button type="button" class="input-method flex items-center justify-center p-6 border-3 border-gray-300 text-white rounded-xl font-bold text-lg hover:border-maroon-600 hover:text-white hover:bg-maroon-50 transition-all transform hover:scale-105" data-method="image">
+                            <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
+                            </svg>
+                            Screenshot
+                        </button>
+                    </div>
+
+                    <!-- Text Input -->
+                    <div id="text-input" class="input-section">
+                        <label class="block text-lg font-bold text-white mb-4">News Content</label>
+                        <textarea 
+                            id="news-text" 
+                            rows="10" 
+                            class="w-full px-6 py-4 border-2 border-white-300 rounded-xl focus:ring-4 focus:ring-maroon-200 focus:border-maroon-600 resize-none text-lg"
+                            placeholder="Paste the news article, headline, or claim here..."
+                        ></textarea>
+                        <div class="flex justify-between items-center mt-4 text-lg text-white-600">
+                            <span class="font-semibold">Minimum 10 characters required</span>
+                            <span id="char-count" class="font-bold">0 / 5000</span>
+                        </div>
+                    </div>
+
+                    <!-- URL Input -->
+                    <div id="url-input" class="input-section hidden">
+                        <label class="block text-lg font-bold text-white mb-4">News Article URL</label>
+                        <input 
+                            type="url" 
+                            id="news-url"
+                            class="w-full px-6 py-4 border-2 border-white-300 rounded-xl focus:ring-4 focus:ring-maroon-200 focus:border-maroon-600 text-lg"
+                            placeholder="https://example.com/news-article"
+                        >
+                        <p class="mt-4 text-lg text-white-600">Enter the full URL of the news article you want to verify</p>
+                    </div>
+
+                    <!-- Image Upload -->
+                    <div id="image-input" class="input-section hidden">
+                        <label class="block text-lg font-bold text-white mb-4">Upload Screenshot</label>
+                        <div class="border-3 border-dashed border-white-400 rounded-xl p-12 text-center hover:border-maroon-600 transition-colors bg-gray-50">
+                            <svg class="w-16 h-16 text-gray-500 mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 48 48">
+                                <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <p class="text-xl text-white-700 mb-4 font-semibold">Drop your screenshot here or click to browse</p>
+                            <p class="text-lg text-white-600 mb-6">Supports JPG, PNG, GIF up to 10MB</p>
+                            <input type="file" id="news-image" class="hidden" accept="image/*">
+                            <button type="button" class="maroon-gradient text-white px-8 py-4 rounded-xl font-bold text-lg hover:shadow-lg transition-all transform hover:scale-105" onclick="document.getElementById('news-image').click()">
+                                Choose File
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Additional Options -->
+                    <div class="grid grid-cols-1 gap-8">
+                        <div>
+                            <label class="block text-lg font-bold text-white mb-4">Source (Optional)</label>
+                            <input 
+                                type="text" 
+                                id="news-source"
+                                class="w-full px-6 py-4 border-2 border-gray-300 rounded-xl focus:ring-4 focus:ring-maroon-200 focus:border-maroon-600 text-lg"
+                                placeholder="e.g., CNN, BBC, Reuters, Associated Press, The Guardian"
+                            >
+                            <p class="mt-4 text-lg text-white-600">Providing the source helps improve verification accuracy significantly</p>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="text-center pt-10">
+                        <button 
+                            type="submit" 
+                            id="verify-btn"
+                            class="maroon-gradient text-white px-16 py-6 rounded-xl font-bold text-2xl hover:shadow-2xl transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            <span id="btn-text">🔍 Verify News Authenticity</span>
+                            <svg id="btn-spinner" class="hidden w-8 h-8 inline-block ml-3 analyzing" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                        </button>
+                        <p class="text-lg text-white-600 mt-6 font-semibold">Analysis typically takes 5-10 seconds</p>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Analysis Progress -->
+        <section id="analysis-section" class="max-w-6xl mx-auto mb-20 hidden">
+            <div class="bg-black rounded-3xl shadow-2xl p-12 border-2 border-gray-100">
+                <div class="text-center mb-12">
+                    <div class="w-24 h-24 maroon-gradient rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl">
+                        <svg class="w-12 h-12 text-white analyzing" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-4xl font-bold text-white mb-4">Analyzing News Content</h3>
+                    <p class="text-xl text-gray-600">Our advanced AI is checking multiple sources, databases, and credibility indicators...</p>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-white">Source Verification & Credibility Check</span>
+                        <span class="text-lg text-gray-600 font-semibold" id="step1-status">Checking...</span>
+                    </div>
+                    <div class="w-full bg-white-300 rounded-full h-4">
+                        <div class="bg-white h-4 rounded-full progress-bar" id="progress1" style="width: 0%"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-white">Fact Database Cross-Reference</span>
+                        <span class="text-lg text-gray-600 font-semibold" id="step2-status">Pending...</span>
+                    </div>
+                    <div class="w-full bg-white-300 rounded-full h-4">
+                        <div class="bg-white h-4 rounded-full progress-bar" id="progress2" style="width: 0%"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-white">Content Analysis & Pattern Recognition</span>
+                        <span class="text-lg text-gray-600 font-semibold" id="step3-status">Pending...</span>
+                    </div>
+                    <div class="w-full bg-white-300 rounded-full h-4">
+                        <div class="bg-white h-4 rounded-full progress-bar" id="progress3" style="width: 0%"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-white">Final Verification & Confidence Scoring</span>
+                        <span class="text-lg text-white-600 font-semibold" id="step4-status">Pending...</span>
+                    </div>
+                    <div class="w-full bg-white-300 rounded-full h-4">
+                        <div class="bg-white h-4 rounded-full progress-bar" id="progress4" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="max-w-6xl mx-auto hidden">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden result-fade-in border-2 border-gray-100">
+                <!-- Result Header -->
+                <div id="result-header" class="p-12 text-center">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+
+                <!-- Detailed Analysis -->
+                <div class="p-12 border-t-2 border-gray-200">
+                    <h4 class="text-3xl font-bold text-white mb-10">Detailed Analysis Report</h4>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <!-- Verification Metrics -->
+                        <div>
+                            <h5 class="text-xl font-bold text-white mb-8">Verification Metrics</h5>
+                            <div class="space-y-8">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg text-white-700 font-semibold">Source Credibility</span>
+                                    <div class="flex items-center">
+                                        <div class="w-32 bg-white-300 rounded-full h-4 mr-4">
+                                            <div id="credibility-bar" class="h-4 rounded-full"></div>
+                                        </div>
+                                        <span id="credibility-score" class="text-lg font-bold min-w-[3rem]"></span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg text-white-700 font-semibold">Content Consistency</span>
+                                    <div class="flex items-center">
+                                        <div class="w-32 bg-white-300 rounded-full h-4 mr-4">
+                                            <div id="consistency-bar" class="h-4 rounded-full"></div>
+                                        </div>
+                                        <span id="consistency-score" class="text-lg font-bold min-w-[3rem]"></span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg text-white-700 font-semibold">Fact Verification</span>
+                                    <div class="flex items-center">
+                                        <div class="w-32 bg-white-300 rounded-full h-4 mr-4">
+                                            <div id="fact-bar" class="h-4 rounded-full"></div>
+                                        </div>
+                                        <span id="fact-score" class="text-lg font-bold min-w-[3rem]"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Key Findings -->
+                        <div>
+                            <h5 class="text-xl font-bold text-white mb-8">Key Findings</h5>
+                            <div id="key-findings" class="space-y-4">
+                                <!-- Content will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="mt-12 p-8 bg-gray-50 rounded-xl border-2 border-gray-200">
+                        <h5 class="text-xl font-bold text-white mb-6">Recommendations</h5>
+                        <div id="recommendations" class="text-lg text-gray-700 leading-relaxed">
+                            <!-- Content will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col lg:flex-row gap-6 mt-12">
+                        <button class="flex-1 maroon-gradient text-white py-4 px-8 rounded-xl font-bold text-lg hover:shadow-xl transition-all transform hover:scale-105">
+                            Save Report
+                        </button>
+                        <button class="flex-1 border-3 border-maroon-600 text-white-600 py-4 px-8 rounded-xl font-bold text-lg hover:bg-maroon-50 transition-all transform hover:scale-105">
+                            Share Results
+                        </button>
+                        <button id="verify-another" class="flex-1 black-gradient text-white py-4 px-8 rounded-xl font-bold text-lg hover:shadow-xl transition-all transform hover:scale-105">
+                            Verify Another
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+ 
+      
+
+        
+        <!-- Statistics -->
+        <section class="max-w-7xl mx-auto mb-20">
+            <div class="maroon-gradient rounded-3xl p-16 text-white shadow-2xl">
+                <h3 class="text-5xl font-bold text-center mb-16">Global Verification Statistics</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+                    <div class="bg-white bg-opacity-10 rounded-2xl p-8 backdrop-blur-sm">
+                        <div class="text-6xl font-bold mb-4">2.5M+</div>
+                        <div class="text-2xl opacity-90 font-semibold">News Articles Verified</div>
+                        <div class="text-lg opacity-75 mt-2">Daily verification count</div>
+                    </div>
+                    <div class="bg-white bg-opacity-10 rounded-2xl p-8 backdrop-blur-sm">
+                        <div class="text-6xl font-bold mb-4">94.7%</div>
+                        <div class="text-2xl opacity-90 font-semibold">Accuracy Rate</div>
+                        <div class="text-lg opacity-75 mt-2">Verified by experts</div>
+                    </div>
+                    <div class="bg-white bg-opacity-10 rounded-2xl p-8 backdrop-blur-sm">
+                        <div class="text-6xl font-bold mb-4">1,200+</div>
+                        <div class="text-2xl opacity-90 font-semibold">Trusted Sources</div>
+                        <div class="text-lg opacity-75 mt-2">Global news outlets</div>
+                    </div>
+                    <div class="bg-white bg-opacity-10 rounded-2xl p-8 backdrop-blur-sm">
+                        <div class="text-6xl font-bold mb-4">24/7</div>
+                        <div class="text-2xl opacity-90 font-semibold">Real-time Monitoring</div>
+                        <div class="text-lg opacity-75 mt-2">Continuous updates</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Advanced Features -->
+        <section class="max-w-7xl mx-auto mb-20">
+            <h3 class="text-5xl font-bold text-white mb-16 text-center">Advanced Detection Features</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="feature-card p-12 rounded-2xl">
+                    <div class="flex items-center mb-8">
+                        <div class="w-16 h-16 maroon-gradient rounded-full flex items-center justify-center mr-6">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white">Lightning-Fast Analysis</h4>
+                    </div>
+                    <p class="text-lg text-white leading-relaxed mb-6">Our advanced AI processes news content in under 10 seconds, analyzing thousands of data points simultaneously for rapid verification.</p>
+                    <ul class="space-y-3 text-white">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-maroon-600 rounded-full mr-3"></span>Real-time processing</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-maroon-600 rounded-full mr-3"></span>Instant results delivery</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-maroon-600 rounded-full mr-3"></span>Parallel verification checks</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card p-12 rounded-2xl">
+                    <div class="flex items-center mb-8">
+                        <div class="w-16 h-16 maroon-gradient rounded-full flex items-center justify-center mr-6">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white">Machine Learning Intelligence</h4>
+                    </div>
+                    <p class="text-lg text-white leading-relaxed mb-6">Continuously learning from new data patterns, our AI improves accuracy with every verification, staying ahead of evolving misinformation tactics.</p>
+                    <ul class="space-y-3 text-white">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-maroon-600 rounded-full mr-3"></span>Adaptive learning algorithms</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-maroon-600 rounded-full mr-3"></span>Pattern recognition improvement</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-maroon-600 rounded-full mr-3"></span>Evolving detection methods</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card p-12 rounded-2xl">
+                    <div class="flex items-center mb-8">
+                        <div class="w-16 h-16 maroon-gradient rounded-full flex items-center justify-center mr-6">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white">Multi-Language Support</h4>
+                    </div>
+                    <p class="text-lg text-white leading-relaxed mb-6">Verify news content in over 50 languages with the same accuracy and reliability, making fact-checking accessible globally.</p>
+                    <ul class="space-y-3 text-white">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-maroon-600 rounded-full mr-3"></span>50+ supported languages</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-maroon-600 rounded-full mr-3"></span>Cultural context awareness</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-maroon-600 rounded-full mr-3"></span>Regional source verification</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card p-12 rounded-2xl">
+                    <div class="flex items-center mb-8">
+                        <div class="w-16 h-16 maroon-gradient rounded-full flex items-center justify-center mr-6">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white">Privacy & Security</h4>
+                    </div>
+                    <p class="text-lg text-white leading-relaxed mb-6">Your submitted content is processed securely and never stored permanently. We prioritize user privacy while maintaining verification accuracy.</p>
+                    <ul class="space-y-3 text-white">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-maroon-600 rounded-full mr-3"></span>End-to-end encryption</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-maroon-600 rounded-full mr-3"></span>No permanent data storage</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-maroon-600 rounded-full mr-3"></span>GDPR compliant processing</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Tips Section -->
+        <!-- <section class="max-w-7xl mx-auto mb-20">
+            <h3 class="text-5xl font-bold text-white mb-16 text-center">Expert Tips for Identifying Fake News</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="feature-card p-10 rounded-2xl hover:shadow-2xl transition-all">
+                    <div class="w-20 h-20 bg-maroon-100 rounded-full flex items-center justify-center mb-8">
+                        <svg class="w-10 h-10 text-maroon-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-6">Check the Source</h4>
+                    <p class="text-white-700 leading-relaxed text-lg">Always verify the credibility of the news source. Look for established, reputable news organizations with a proven track record of accurate reporting and journalistic integrity.</p>
+                </div>
+
+                <div class="feature-card p-10 rounded-2xl hover:shadow-2xl transition-all">
+                    <div class="w-20 h-20 bg-maroon-100 rounded-full flex items-center justify-center mb-8">
+                        <svg class="w-10 h-10 text-maroon-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-6">Check the Date</h4>
+                    <p class="text-white-700 leading-relaxed text-lg">Ensure the news is current and not an old story being recirculated. Sometimes old news is shared as if it's happening now to mislead readers about current events.</p>
+                </div>
+
+                <div class="feature-card p-10 rounded-2xl hover:shadow-2xl transition-all">
+                    <div class="w-20 h-20 bg-maroon-100 rounded-full flex items-center justify-center mb-8">
+                        <svg class="w-10 h-10 text-maroon-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-6">Cross-Reference</h4>
+                    <p class="text-white-700 leading-relaxed text-lg">Check if the same story is reported by multiple credible sources. If only one source is reporting it, especially an unknown one, be highly skeptical of its authenticity.</p>
+                </div>
+
+                <div class="feature-card p-10 rounded-2xl hover:shadow-2xl transition-all">
+                    <div class="w-20 h-20 bg-maroon-100 rounded-full flex items-center justify-center mb-8">
+                        <svg class="w-10 h-10 text-maroon-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10m-9 0a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V6a2 2 0 00-2-2"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-6">Look for Evidence</h4>
+                    <p class="text-white-700 leading-relaxed text-lg">Credible news includes quotes from experts, official statements, and verifiable data. Be wary of stories without proper citations, sources, or supporting evidence.</p>
+                </div>
+
+                <div class="feature-card p-10 rounded-2xl hover:shadow-2xl transition-all">
+                    <div class="w-20 h-20 bg-maroon-100 rounded-full flex items-center justify-center mb-8">
+                        <svg class="w-10 h-10 text-maroon-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-bold text-black mb-6">Watch for Bias</h4>
+                    <p class="text-gray-700 leading-relaxed text-lg">Be aware of emotional language, sensational headlines, or content that seems designed to provoke strong reactions rather than inform objectively about facts.</p>
+                </div>
+
+                <div class="feature-card p-10 rounded-2xl hover:shadow-2xl transition-all">
+                    <div class="w-20 h-20 bg-maroon-100 rounded-full flex items-center justify-center mb-8">
+                        <svg class="w-10 h-10 text-maroon-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-6">Question Everything</h4>
+                    <p class="text-white-700 leading-relaxed text-lg">Maintain a healthy skepticism. If something seems too good to be true or too shocking to believe, take time to verify it through multiple reliable sources before accepting it.</p>
+                </div>
+            </div>
+        </section> -->
+
+        <div class="section-divider"></div>
+
+        <!-- Recent Verifications -->
+        <section class="max-w-7xl mx-auto mb-20">
+            <h3 class="text-5xl font-bold text-white mb-16 text-center">Recent Verification Examples</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="verification-card bg-black rounded-2xl shadow-xl p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="bg-red-100 text-red-800 px-4 py-2 rounded-full text-lg font-bold">FAKE</span>
+                        <span class="text-lg text-white-600 font-semibold">2 hours ago</span>
+                    </div>
+                    <h4 class="font-bold text-white mb-4 text-xl">Miracle cure for all diseases discovered</h4>
+                    <p class="text-lg text-white mb-6 leading-relaxed">Verified as false - No scientific evidence supports these claims. Multiple health organizations have debunked similar stories. Contains typical misinformation patterns.</p>
+                    <div class="flex items-center text-lg text-white-600 font-semibold">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        Confidence: 95%
+                    </div>
+                </div>
+
+                <div class="verification-card bg-black rounded-2xl shadow-xl p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="bg-red-100 text-red-800 px-4 py-2 rounded-full text-lg font-bold">VERIFIED</span>
+                        <span class="text-lg text-white-600 font-semibold">4 hours ago</span>
+                    </div>
+                    <h4 class="font-bold text-white mb-4 text-xl">New climate research published in Nature</h4>
+                    <p class="text-lg text-white mb-6 leading-relaxed">Verified as authentic - Multiple credible sources confirm this peer-reviewed research from leading climate scientists. Published in reputable journal with proper methodology.</p>
+                    <div class="flex items-center text-lg text-white-600 font-semibold">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        Confidence: 94%
+                    </div>
+                </div>
+
+                <div class="verification-card bg-black rounded-2xl shadow-xl p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="bg-yellow-100 text-yellow-800 px-4 py-2 rounded-full text-lg font-bold">SUSPICIOUS</span>
+                        <span class="text-lg text-white-600 font-semibold">6 hours ago</span>
+                    </div>
+                    <h4 class="font-bold text-white mb-4 text-xl">Celebrity endorses controversial product</h4>
+                    <p class="text-lg text-white mb-6 leading-relaxed">Flagged as suspicious - No official confirmation from celebrity's representatives. Similar fake endorsements detected. Requires further verification from official sources.</p>
+                    <div class="flex items-center text-lg text-white-600 font-semibold">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        Confidence: 78%
+                    </div>
+                </div>
+
+                <div class="verification-card bg-black rounded-2xl shadow-xl p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="bg-green-100 text-green-800 px-4 py-2 rounded-full text-lg font-bold">VERIFIED</span>
+                        <span class="text-lg text-white-600 font-semibold">8 hours ago</span>
+                    </div>
+                    <h4 class="font-bold text-white mb-4 text-xl">Government announces new economic policy</h4>
+                    <p class="text-lg text-white mb-6 leading-relaxed">Verified as authentic - Official government press release confirmed by multiple news agencies and official channels. Proper documentation and sources provided.</p>
+                    <div class="flex items-center text-lg text-white-600 font-semibold">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        Confidence: 96%
+                    </div>
+                </div>
+
+                <div class="verification-card bg-black rounded-2xl shadow-xl p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="bg-red-100 text-red-800 px-4 py-2 rounded-full text-lg font-bold">FAKE</span>
+                        <span class="text-lg text-white-600 font-semibold">10 hours ago</span>
+                    </div>
+                    <h4 class="font-bold text-white mb-4 text-xl">Shocking discovery changes everything</h4>
+                    <p class="text-lg text-white mb-6 leading-relaxed">Identified as fake - Sensational headline with no credible sources. Similar false claims have been circulating on social media. Classic clickbait pattern detected.</p>
+                    <div class="flex items-center text-lg text-white-600 font-semibold">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        Confidence: 89%
+                    </div>
+                </div>
+
+                <div class="verification-card bg-black rounded-2xl shadow-xl p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="bg-green-100 text-green-800 px-4 py-2 rounded-full text-lg font-bold">VERIFIED</span>
+                        <span class="text-lg text-white-600 font-semibold">12 hours ago</span>
+                    </div>
+                    <h4 class="font-bold text-white mb-4 text-xl">Tech company reports quarterly earnings</h4>
+                    <p class="text-lg text-white mb-6 leading-relaxed">Verified as authentic - Official earnings report confirmed through SEC filings and multiple financial news sources. All data matches regulatory requirements.</p>
+                    <div class="flex items-center text-lg text-white-600 font-semibold">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        Confidence: 97%
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- Footer -->
+   
+
+    <script>
+        // Credible news sources
+        const credibleSources = [
+            'bbc', 'cnn', 'reuters', 'associated press', 'ap news', 'the guardian', 
+            'new york times', 'washington post', 'npr', 'pbs', 'abc news', 'cbs news',
+            'nbc news', 'fox news', 'sky news', 'al jazeera', 'bloomberg', 'wall street journal',
+            'usa today', 'time', 'newsweek', 'the economist', 'financial times', 'cnbc'
+        ];
+
+        // Sample verification results data
+        const verificationResults = {
+            authentic: {
+                isReal: true,
+                confidence: 94,
+                title: "VERIFIED AUTHENTIC NEWS",
+                description: "This news has been verified as legitimate and trustworthy",
+                credibility: 92,
+                consistency: 96,
+                factCheck: 94,
+                findings: [
+                    "✅ Source is from a highly credible news organization",
+                    "✅ Content verified across multiple reliable sources",
+                    "✅ Facts cross-checked with official databases",
+                    "✅ No contradictory information found",
+                    "✅ Proper journalistic standards followed"
+                ],
+                recommendations: "This news appears to be authentic and reliable. The source has a strong track record of accurate reporting. You can confidently share this information, but always encourage others to read from the original source."
+            },
+            suspicious: {
+                isReal: false,
+                confidence: 78,
+                title: "SUSPICIOUS CONTENT DETECTED",
+                description: "This content shows multiple red flags and may be misleading",
+                credibility: 35,
+                consistency: 28,
+                factCheck: 22,
+                findings: [
+                    "⚠️ Source credibility could not be verified",
+                    "❌ Claims contradict established facts",
+                    "❌ No supporting evidence from reliable sources",
+                    "❌ Contains sensationalized language",
+                    "❌ Missing important context or details"
+                ],
+                recommendations: "This content appears suspicious and may contain misinformation. We recommend not sharing this information until it can be verified through multiple credible sources. Always fact-check before believing or sharing news."
+            },
+            fake: {
+                isReal: false,
+                confidence: 91,
+                title: "FAKE NEWS DETECTED",
+                description: "This content has been identified as false or fabricated",
+                credibility: 15,
+                consistency: 12,
+                factCheck: 8,
+                findings: [
+                    "❌ Source is known for spreading misinformation",
+                    "❌ Claims directly contradict verified facts",
+                    "❌ No credible sources support these claims",
+                    "❌ Contains multiple factual errors",
+                    "❌ Uses emotional manipulation tactics",
+                    "❌ Similar false claims debunked previously"
+                ],
+                recommendations: "This content has been identified as fake news. Do not share this information as it contains false or misleading claims. Always verify news through multiple credible sources before believing or sharing."
+            }
+        };
+
+        // DOM Elements
+        const form = document.getElementById('verification-form');
+        const verifyBtn = document.getElementById('verify-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnSpinner = document.getElementById('btn-spinner');
+        const analysisSection = document.getElementById('analysis-section');
+        const resultsSection = document.getElementById('results-section');
+        const newsText = document.getElementById('news-text');
+        const charCount = document.getElementById('char-count');
+
+        // Input method switching
+        document.querySelectorAll('.input-method').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.input-method').forEach(b => {
+                    b.classList.remove('active', 'border-maroon-600', 'bg-maroon-50', 'text-maroon-700');
+                    b.classList.add('border-gray-300', 'text-gray-600');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('active', 'border-maroon-600', 'bg-maroon-50', 'text-maroon-700');
+                this.classList.remove('border-gray-300', 'text-gray-600');
+                
+                // Hide all input sections
+                document.querySelectorAll('.input-section').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // Show selected input section
+                const method = this.dataset.method;
+                document.getElementById(`${method}-input`).classList.remove('hidden');
+            });
+        });
+
+        // Character counter
+        newsText.addEventListener('input', function() {
+            const count = this.value.length;
+            charCount.textContent = `${count} / 5000`;
+            
+            if (count > 5000) {
+                charCount.classList.add('text-red-500');
+                this.value = this.value.substring(0, 5000);
+            } else {
+                charCount.classList.remove('text-red-500');
+            }
+        });
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const activeMethod = document.querySelector('.input-method.active').dataset.method;
+            let content = '';
+            
+            // Get content based on active method
+            switch(activeMethod) {
+                case 'text':
+                    content = newsText.value.trim();
+                    break;
+                case 'url':
+                    content = document.getElementById('news-url').value.trim();
+                    break;
+                case 'image':
+                    const fileInput = document.getElementById('news-image');
+                    content = fileInput.files.length > 0 ? fileInput.files[0].name : '';
+                    break;
+            }
+            
+            // Validation
+            if (!content || (activeMethod === 'text' && content.length < 10)) {
+                alert('Please provide valid content for verification.');
+                return;
+            }
+            
+            startVerification(content);
+        });
+
+        function startVerification(content) {
+            // Hide form and show analysis
+            form.parentElement.style.display = 'none';
+            analysisSection.classList.remove('hidden');
+            resultsSection.classList.add('hidden');
+            
+            // Update button state
+            verifyBtn.disabled = true;
+            btnText.textContent = 'Analyzing...';
+            btnSpinner.classList.remove('hidden');
+            
+            // Store content for analysis
+            window.currentContent = content;
+            window.currentSource = document.getElementById('news-source').value.toLowerCase().trim();
+            
+            // Simulate analysis steps
+            simulateAnalysis();
+        }
+
+        function determineVerificationResult() {
+            const content = window.currentContent.toLowerCase();
+            const source = window.currentSource;
+            
+            // Check if source is credible
+            const isCredibleSource = credibleSources.some(credibleSource => 
+                source.includes(credibleSource) || content.includes(credibleSource)
+            );
+            
+            // Check for suspicious keywords
+            const suspiciousKeywords = [
+                'miracle cure', 'doctors hate', 'secret', 'they don\'t want you to know',
+                'shocking truth', 'unbelievable', 'amazing discovery', 'instant cure',
+                'government conspiracy', 'big pharma', 'click here', 'share immediately'
+            ];
+            
+            const hasSuspiciousKeywords = suspiciousKeywords.some(keyword => 
+                content.includes(keyword)
+            );
+            
+            // Check for credible indicators
+            const credibleIndicators = [
+                'according to', 'research shows', 'study published', 'experts say',
+                'official statement', 'press release', 'confirmed by', 'reuters', 'associated press'
+            ];
+            
+            const hasCredibleIndicators = credibleIndicators.some(indicator => 
+                content.includes(indicator)
+            );
+            
+            // Determine result based on analysis
+            if (isCredibleSource && hasCredibleIndicators && !hasSuspiciousKeywords) {
+                return verificationResults.authentic;
+            } else if (hasSuspiciousKeywords || (!isCredibleSource && !hasCredibleIndicators)) {
+                return Math.random() > 0.5 ? verificationResults.suspicious : verificationResults.fake;
+            } else {
+                return verificationResults.authentic;
+            }
+        }
+
+        function simulateAnalysis() {
+            const steps = [
+                { id: 1, duration: 1500, text: 'Checking sources...' },
+                { id: 2, duration: 2000, text: 'Cross-referencing facts...' },
+                { id: 3, duration: 1800, text: 'Analyzing content...' },
+                { id: 4, duration: 1200, text: 'Finalizing results...' }
+            ];
+            
+            let currentStep = 0;
+            
+            function runStep() {
+                if (currentStep >= steps.length) {
+                    showResults();
+                    return;
+                }
+                
+                const step = steps[currentStep];
+                const statusElement = document.getElementById(`step${step.id}-status`);
+                const progressElement = document.getElementById(`progress${step.id}`);
+                
+                statusElement.textContent = step.text;
+                
+                // Animate progress bar
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += 2;
+                    progressElement.style.width = `${progress}%`;
+                    
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                        statusElement.textContent = 'Complete ✓';
+                        statusElement.classList.add('text-green-600');
+                        currentStep++;
+                        setTimeout(runStep, 300);
+                    }
+                }, step.duration / 50);
+            }
+            
+            runStep();
+        }
+
+        function showResults() {
+            // Hide analysis section
+            analysisSection.classList.add('hidden');
+            
+            // Get intelligent result based on content analysis
+            const result = determineVerificationResult();
+            
+            // Show results section
+            resultsSection.classList.remove('hidden');
+            
+            // Populate result header
+            const resultHeader = document.getElementById('result-header');
+            const headerClass = result.isReal ? 'bg-green-50' : 'bg-red-50';
+            const iconColor = result.isReal ? 'text-green-600' : 'text-red-600';
+            const titleColor = result.isReal ? 'text-green-800' : 'text-red-800';
+            const icon = result.isReal ? 
+                '<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>' :
+                '<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>';
+            
+            resultHeader.className = `p-12 text-center ${headerClass}`;
+            resultHeader.innerHTML = `
+                <div class="w-28 h-28 mx-auto mb-8 ${iconColor} bg-white rounded-full flex items-center justify-center shadow-2xl">
+                    <svg class="w-14 h-14" fill="currentColor" viewBox="0 0 20 20">
+                        ${icon}
+                    </svg>
+                </div>
+                <h3 class="text-4xl font-bold ${titleColor} mb-6">${result.title}</h3>
+                <p class="text-2xl text-gray-700 mb-8 leading-relaxed">${result.description}</p>
+                <div class="text-3xl font-bold text-black">
+                    Confidence Level: <span class="${result.isReal ? 'text-green-600' : 'text-red-600'}">${result.confidence}%</span>
+                </div>
+            `;
+            
+            // Populate metrics
+            updateMetricBar('credibility', result.credibility, result.isReal);
+            updateMetricBar('consistency', result.consistency, result.isReal);
+            updateMetricBar('fact', result.factCheck, result.isReal);
+            
+            // Populate findings
+            const findingsContainer = document.getElementById('key-findings');
+            findingsContainer.innerHTML = result.findings.map(finding => 
+                `<div class="flex items-start">
+                    <span class="text-lg leading-relaxed">${finding}</span>
+                </div>`
+            ).join('');
+            
+            // Populate recommendations
+            document.getElementById('recommendations').textContent = result.recommendations;
+            
+            // Reset form
+            resetForm();
+        }
+
+        function updateMetricBar(type, score, isReal) {
+            const bar = document.getElementById(`${type}-bar`);
+            const scoreElement = document.getElementById(`${type}-score`);
+            
+            bar.style.width = `${score}%`;
+            bar.className = `h-4 rounded-full ${isReal ? 'bg-green-500' : 'bg-red-500'}`;
+            scoreElement.textContent = `${score}%`;
+            scoreElement.className = `text-lg font-bold min-w-[3rem] ${isReal ? 'text-green-600' : 'text-red-600'}`;
+        }
+
+        function resetForm() {
+            verifyBtn.disabled = false;
+            btnText.textContent = '🔍 Verify News Authenticity';
+            btnSpinner.classList.add('hidden');
+            
+            // Reset progress bars
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`progress${i}`).style.width = '0%';
+                document.getElementById(`step${i}-status`).textContent = 'Pending...';
+                document.getElementById(`step${i}-status`).classList.remove('text-green-600');
+            }
+        }
+
+        // Verify another button
+        document.getElementById('verify-another').addEventListener('click', function() {
+            form.parentElement.style.display = 'block';
+            analysisSection.classList.add('hidden');
+            resultsSection.classList.add('hidden');
+            
+            // Clear form
+            form.reset();
+            charCount.textContent = '0 / 5000';
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97547770c65dd04d',t:'MTc1NjIyMzIzNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+  
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+
+
+
+
+
+
+    <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>World</h3>
+        <ul>
+          <li><a href="#">U.N.</a></li>
+          <li><a href="#">Conflicts</a></li>
+          <li><a href="#">Terrorism</a></li>
+          <li><a href="#">Disasters</a></li>
+          <li><a href="#">Global Economy</a></li>
+          <li><a href="#">Environment</a></li>
+          <li><a href="#">Religion</a></li>
+          <li><a href="#">Scandals</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>International</h3>
+        <ul>
+          <li><a href="#">Executive</a></li>
+          <li><a href="#">Senate</a></li>
+          <li><a href="#">House</a></li>
+          <li><a href="#">Judiciary</a></li>
+          <li><a href="#">Foreign Policy</a></li>
+          <li><a href="#">Polls</a></li>
+          <li><a href="#">Elections</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Entertainment</h3>
+        <ul>
+          <li><a href="#">Celebrity News</a></li>
+          <li><a href="#">Movies</a></li>
+          <li><a href="#">TV News</a></li>
+          <li><a href="#">Music News</a></li>
+          <li><a href="#">Style News</a></li>
+          <li><a href="#">Entertainment Video</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Business</h3>
+        <ul>
+          <li><a href="#">Markets</a></li>
+          <li><a href="#">Politics</a></li>
+          <li><a href="#">Technology</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Business Leaders</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Health</h3>
+        <ul>
+          <li><a href="#">Healthy Living</a></li>
+          <li><a href="#">Medical Research</a></li>
+          <li><a href="#">Mental Health</a></li>
+          <li><a href="#">Cancer</a></li>
+          <li><a href="#">Heart Health</a></li>
+          <li><a href="#">Children’s Health</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>About</h3>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Fox Around the World</a></li>
+          <li><a href="#">Advertise With Us</a></li>
+          <li><a href="#">Ad Choices</a></li>
+          <li><a href="#">Media Relations</a></li>
+          <li><a href="#">Compliance</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-logo">
+        <!-- <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/P_icon.svg" alt="Logo" width="25"> -->
+        <span>THE NEWS DETECTOR</span>
+      </div>
+      <div class="social-icons">
+        <a href="#">F</a>
+        <a href="#">X</a>
+        <a href="#">in</a>
+        <a href="#">▶</a>
+        <a href="#">P</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

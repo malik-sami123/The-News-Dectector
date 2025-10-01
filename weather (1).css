@@ -1,0 +1,608 @@
+body {
+            box-sizing: border-box;
+        }
+        
+        /* ===== EASY COLOR VARIABLES - CHANGE THESE FOR DIFFERENT THEMES ===== */
+        :root {
+            --primary-pink: #ff004c;
+            --secondary-pink: #e04199;
+            --light-gray: #dbdad7;
+            --dark-black: #0c0c0c;
+            --card-bg: rgba(219, 218, 215, 0.08);
+            --neon-glow: 0 0 25px rgba(255, 0, 76, 0.4);
+            --soft-glow: 0 0 15px rgba(255, 0, 76, 0.2);
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+        }
+
+        /* ===== MAIN LAYOUT ===== */
+        body {
+            background: linear-gradient(135deg, var(--dark-black) 0%, #1a1a1a 100%);
+            color: var(--light-gray);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(255, 0, 76, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(224, 65, 153, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: backgroundPulse 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes backgroundPulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+
+        /* ===== HEADER SECTION ===== */
+        .main-header {
+            background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+            box-shadow: var(--neon-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: headerShine 3s ease-in-out infinite;
+        }
+
+        @keyframes headerShine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+            100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+        }
+
+        .main-header h1 {
+            color: white;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== SEARCH AND CONTROLS ===== */
+        .controls-container {
+            background: var(--card-bg);
+            border: 1px solid var(--primary-pink);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--neon-glow);
+            backdrop-filter: blur(15px);
+        }
+
+        .search-input, .form-select {
+            background: rgba(12, 12, 12, 0.9);
+            border: 2px solid var(--secondary-pink);
+            color: var(--light-gray);
+            border-radius: 15px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus, .form-select:focus {
+            background: rgba(12, 12, 12, 1);
+            border-color: var(--primary-pink);
+            color: var(--light-gray);
+            box-shadow: 0 0 20px rgba(255, 0, 76, 0.5);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+            border: none;
+            border-radius: 15px;
+            padding: 1rem 2rem;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 0, 76, 0.5);
+            color: white;
+        }
+
+        /* ===== SECTION HEADERS ===== */
+        .section-header {
+            color: var(--primary-pink);
+            font-weight: bold;
+            margin-bottom: 2rem;
+            text-align: center;
+            text-shadow: 0 0 15px rgba(255, 0, 76, 0.4);
+            font-size: 2rem;
+        }
+
+        /* ===== WEATHER CARDS ===== */
+        .weather-card {
+            background: var(--card-bg);
+            border: 1px solid var(--secondary-pink);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            height: 100%;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .weather-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 76, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .weather-card:hover::before {
+            left: 100%;
+        }
+
+        .weather-card:hover {
+            border-color: var(--primary-pink);
+            box-shadow: var(--neon-glow);
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        /* Special Pakistan cards */
+        .pakistan-card {
+            border: 2px solid var(--primary-pink);
+            box-shadow: 0 0 20px rgba(255, 0, 76, 0.3);
+            background: linear-gradient(135deg, var(--card-bg), rgba(255, 0, 76, 0.05));
+        }
+
+        .pakistan-card .city-name::after {
+            content: " 🇵🇰";
+            margin-left: 0.5rem;
+            animation: flagWave 2s ease-in-out infinite;
+        }
+
+        @keyframes flagWave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        /* ===== CARD CONTENT ===== */
+        .city-name {
+            color: var(--primary-pink);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 0, 76, 0.3);
+        }
+
+        .temperature {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--light-gray);
+            text-align: center;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(219, 218, 215, 0.4);
+            animation: temperaturePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes temperaturePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .weather-description {
+            text-align: center;
+            color: var(--secondary-pink);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            text-transform: capitalize;
+            font-weight: 500;
+        }
+
+        .weather-icon {
+            text-align: center;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--primary-pink);
+            animation: iconFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ===== DETAILED WEATHER INFO ===== */
+        .weather-details {
+            border-top: 2px solid var(--secondary-pink);
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(219, 218, 215, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .detail-row:hover {
+            background: rgba(255, 0, 76, 0.05);
+            border-radius: 10px;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: var(--light-gray);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            color: var(--primary-pink);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* ===== FORECAST SECTIONS ===== */
+        .forecast-container {
+            background: var(--card-bg);
+            border: 1px solid var(--secondary-pink);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--soft-glow);
+            backdrop-filter: blur(15px);
+        }
+
+        .hourly-item, .daily-item {
+            background: rgba(12, 12, 12, 0.5);
+            border: 1px solid var(--secondary-pink);
+            border-radius: 15px;
+            padding: 1rem;
+            margin: 0.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .hourly-item:hover, .daily-item:hover {
+            border-color: var(--primary-pink);
+            box-shadow: var(--soft-glow);
+            transform: translateY(-5px);
+        }
+
+        /* ===== CHARTS AND GRAPHS ===== */
+        .chart-container {
+            background: var(--card-bg);
+            border: 1px solid var(--secondary-pink);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--soft-glow);
+            backdrop-filter: blur(15px);
+        }
+
+        /* ===== ALERTS AND NOTIFICATIONS ===== */
+        .weather-alert {
+            background: linear-gradient(135deg, rgba(220, 53, 69, 0.1), rgba(255, 193, 7, 0.1));
+            border: 2px solid var(--warning-color);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            animation: alertPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes alertPulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 193, 7, 0.3); }
+            50% { box-shadow: 0 0 25px rgba(255, 193, 7, 0.6); }
+        }
+
+        /* ===== FAVORITES SYSTEM ===== */
+        .favorite-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--secondary-pink);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .favorite-btn:hover, .favorite-btn.active {
+            color: var(--primary-pink);
+            transform: scale(1.2);
+            text-shadow: 0 0 10px rgba(255, 0, 76, 0.5);
+        }
+
+        /* ===== LOADING STATES ===== */
+        .loading {
+            text-align: center;
+            padding: 4rem;
+            color: var(--primary-pink);
+        }
+
+        .loading .spinner-border {
+            width: 4rem;
+            height: 4rem;
+            border-width: 0.4rem;
+            animation: spinnerGlow 1.5s ease-in-out infinite;
+        }
+
+        @keyframes spinnerGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 0, 76, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(255, 0, 76, 0.8); }
+        }
+
+        /* ===== ERROR MESSAGES ===== */
+        .error-message {
+            background: linear-gradient(135deg, rgba(220, 53, 69, 0.1), rgba(255, 0, 76, 0.1));
+            border: 2px solid var(--primary-pink);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            color: var(--light-gray);
+            text-align: center;
+            animation: errorShake 0.5s ease-in-out;
+        }
+
+        @keyframes errorShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* ===== ENHANCED WEATHER WIDGETS ===== */
+        .weather-widget {
+            background: var(--card-bg);
+            border: 1px solid var(--secondary-pink);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .weather-widget::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 76, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .weather-widget:hover::before {
+            left: 100%;
+        }
+
+        .weather-widget:hover {
+            border-color: var(--primary-pink);
+            box-shadow: var(--neon-glow);
+            transform: translateY(-5px);
+        }
+
+        .widget-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--secondary-pink);
+        }
+
+        .widget-title {
+            color: var(--primary-pink);
+            font-size: 1.4rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .widget-icon {
+            font-size: 2rem;
+            color: var(--primary-pink);
+            animation: iconPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* ===== COMPREHENSIVE WEATHER METRICS ===== */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: rgba(12, 12, 12, 0.6);
+            border: 1px solid var(--secondary-pink);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-pink), var(--secondary-pink));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .metric-card:hover {
+            border-color: var(--primary-pink);
+            box-shadow: var(--soft-glow);
+            transform: translateY(-3px);
+        }
+
+        .metric-icon {
+            font-size: 2.5rem;
+            color: var(--primary-pink);
+            margin-bottom: 1rem;
+            animation: metricFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes metricFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--light-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            color: var(--secondary-pink);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .metric-trend {
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+        }
+
+        .trend-up { color: var(--success-color); }
+        .trend-down { color: var(--danger-color); }
+        .trend-stable { color: var(--warning-color); }
+
+        /* ===== QUALITY INDICATORS ===== */
+        .quality-excellent { color: var(--success-color); }
+        .quality-good { color: #17a2b8; }
+        .quality-moderate { color: var(--warning-color); }
+        .quality-poor { color: #fd7e14; }
+        .quality-hazardous { color: var(--danger-color); }
+
+        /* ===== RADAR AND MAP SPECIFIC STYLES ===== */
+        .radar-overlay {
+            background: rgba(12, 12, 12, 0.9) !important;
+            border: 1px solid var(--secondary-pink);
+            backdrop-filter: blur(10px);
+        }
+
+        .map-canvas {
+            border: 2px solid var(--secondary-pink);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .map-canvas:hover {
+            border-color: var(--primary-pink);
+            box-shadow: var(--soft-glow);
+            transform: scale(1.02);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .temperature {
+                font-size: 3rem;
+            }
+            .weather-icon {
+                font-size: 3rem;
+            }
+            .main-header {
+                padding: 2rem 0;
+            }
+            .controls-container {
+                padding: 1.5rem;
+            }
+            .section-header {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-in {
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ===== SCROLLBAR STYLING ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-pink);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-pink);
+        }
